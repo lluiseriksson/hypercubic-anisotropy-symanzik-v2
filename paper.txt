@@ -1,0 +1,1823 @@
+AIRR.SCIENCE · ARR-2026-2A2CRNRPDC9WCRDQ v2 [Mathematical Physics] 12 Dec 2026
+
+Hypercubic Invariant Theory, Lattice Dispersion
+Anisotropy, Symanzik Isotropic Stencil Cancellation,
+and Finite-Lattice Rotational/Wightman
+Obstructions
+Lluis Eriksson
+Independent Researcher, Östersund, Sweden
+editor@airr.science
+December 12, 2026
+Version 2 — Record ARR-2026-2A2CRNRPDC9WCRDQ
+
+Abstract
+We present a complete, self-contained, and formally verified Version 2 reconstruction of
+Record ARR-2026-2A2CRNRPDC9WCRDQ, isolating and proving from first principles the genuine
+finite-lattice mathematical core underlying rotational symmetry breaking, Symanzik isotropic
+improvement, and Osterwalder–Schrader/Wightman obstructions on hypercubic lattices,
+while explicitly retracting all unproved four-dimensional continuum Yang–Mills, unconditional
+full SO(4) restoration, and continuum Wightman-axiom assertions from Version 1. Over an
+arbitrary linearly ordered field K (instantiated concretely by Q and R), we establish five
+formally mechanized pillars:
+1. Exact Hypercubic (Bd ) Invariant Theory: using multi-variable sign-flip polarization
+and a 6-step S4 sorting network, we prove that every Bd -invariant quadratic form
+on K d is automatically SO(d)-isotropic (Q(p) = c∥p∥22 ), whereas the Bd -invariant
+quartic space is strictly two-dimensional for every d ≥ 2, spanned by {∥p∥42 , I4 (p)}
+Pd
+with I4 (p) := µ=1 p4µ . We prove the sharp extremal bounds d1 ∥p∥42 ≤ I4 (p) ≤ ∥p∥42
+(attained identically on the body diagonal (1, . . . , 1), giving 1/4 in 4D, and on coordinate
+axes, giving 1; spread (d − 1)/d), sharp sextic bounds d12 ∥p∥62 ≤ I6 (p) ≤ ∥p∥62 , exact
+3
+harmonicity ∆p H4 (p) = 0 of H4 (p) := I4 (p) − d+2
+∥p∥42 (+1/2 on axes and −1/4 on
+diagonals in 4D), and exact SO(d) Lie-algebra annihilation of O(d) invariants versus
+non-annihilation Lµν H4 (p) = 4pµ pν (p2ν − p2µ ) ̸≡ 0.
+2. Exact Lattice Dispersion Anisotropy: we prove the real-space-to-momentum-space
+b a (p) ≤ 4d/a2 , and exact two-sided Taylor
+eigenfunction identity, spectral ceiling 0 ≤ ∆
+brackets for the 2d-point hypercubic Laplacian, yielding exact O(a2 ) directional phase1
+1
+1
+2
+2
+velocity anisotropy d−1
+12d a ∥p∥2 ( 24 in 2D, 18 in 3D, 16 in 4D), certified non-truncated
+2
+strict 4D anisotropy separation for all 0 < a ρ < 45/2, the exact a2 /6 symmetrica2
+4
+b (4)
+difference constant, and the pure-algebraic bound |Lµν ∆
+a (p)| ≤ 12 ∥p∥2 .
+3. Symanzik O(a2 )-Improved Isotropic Stencils: we classify the complete one-parameter
+affine family of normalized O(a2 )-isotropic three-shell Laplacians (w1 = 4−d(1−t)
+,
+3
+t
+c2 = − 12
+, wdiag = 1−t
+),
+establishing
+pure
+4D
+D
+(24-cell)
+fourth-order
+isotropy
+4
+6
+(w1 = 0, wdiag = 1/6), exact d-independent O(a4 ) Mehrstellen residuals with 4D
+a4
+axis/body-diagonal coincidence versus 2-face-diagonal splitting ( 720
+∥p∥62 ), full O(a2 )
+Symanzik axial cancellation (c1 = 4/3, c2 = −1/12) with strict Brillouin-zone mob Sym,ax (p) ≥ ∆
+b (1)
+mentum positivity ∆
+a (p) ≥ 0, and exact spatial-weight nonnegativity
+a
+characterization (t ≤ 0 and d(1 − t) ≤ 4: unique t = 0 in 4D, empty for d ≥ 5).
+4. Finite-Lattice Gaussian Ward Identity and Cayley SO(2, K): we prove the exact Gausa2
+4
+2
+sian propagator Ward identity |Lµν Ga (p)| ≤ 12m
+4 ∥p∥2 , exact O(a ) Ward cancellation
+for Symanzik/Mehrstellen propagators, exact rational Cayley SO(2, K) group law and
+
+1
+
+I4 finite-rotation defect (337/625 at t = 1/2), algebraic Lie-algebra-to-group equivalence
+for B2 -quartics, and Bd + SO(d) =⇒ O(d) generation.
+5. Sharp Finite-Lattice vs. Continuum Obstructions: we construct explicit counterexamples
+proving O(1) marginal quartic anisotropy persistence (refuting “Bd + O(a2 ) kinetic
+isotropy =⇒ SO(d)”), integer orthogonal rigidity O(d, Z) = Bd with a Pythagorean
+(3/5, 4/5) witness, Brillouin-zone periodicity, rational Lorentz-boost overflow strictly
+above 4d/a2 at any fixed a > 0, finite-volume cyclic translation order T L = I, and
+finite-dimensional operator boundedness.
+All 66 headline theorems are formally proved in standalone zero-Mathlib Lean 4.36.0 (-D
+warningAsError=true, 0 sorry, standard axioms only), mirrored 1:1 by an AST-audited
+zero-float SymPy/pytest suite (5/5 suites, 7/7 pytest-Werror) in the public MIT repository
+lluiseriksson/hypercubic-anisotropy-symanzik-v2 (tag v1.0.0).
+
+Contents
+1 Introduction, Retraction Ledger, and Formalization Boundary
+1.1 Explicit Retraction and Scope Correction of Version 1 . . . . . . . . . . . . . . .
+
+3
+3
+
+2 Hypercubic (Bd ) Invariant Theory and Sharp Quartic Anisotropy
+
+4
+
+3 Lattice Dispersion Anisotropy and Symmetric-Difference Error Constants
+
+7
+
+4 Symanzik O(a2 )-Improved Isotropic Stencils and the Critical Dimension d = 4
+
+9
+
+5 Finite-Lattice Gaussian Ward Identity and Cayley SO(2, K) Equivalence
+
+11
+
+6 Sharp Finite-Lattice vs. Continuum OS/Wightman Obstructions
+
+12
+
+7 Verification Architecture and 1:1 Theorem Cross-Reference Ledger
+
+14
+
+2
+
+1
+
+Introduction, Retraction Ledger, and Formalization Boundary
+
+Lattice regularization of Euclidean quantum field theories replaces continuous Euclidean space
+Rd by a discrete hypercubic lattice aZd with spacing a > 0 [16, 11, 8]. While aZd preserves the
+discrete hyperoctahedral symmetry group Bd = (Z/2Z)d ⋊ Sd of order 2d d! [5], continuous SO(d)
+rotational symmetry and relativistic Poincaré covariance are broken explicitly at every fixed a > 0.
+In the Symanzik effective field theory framework [14, 15, 7], understanding how discrete lattice
+symmetry constrains low-order operators, how higher-neighbor stencils cancel leading O(a2 )
+lattice dispersion anisotropy [3, 12], and why finite-lattice symmetry alone cannot guarantee
+continuum SO(4) restoration or the Osterwalder–Schrader/Wightman axioms [9, 10, 13, 4, 6] is
+central to rigorous constructive field theory.
+The archived Version 1 of Record ARR-2026-2A2CRNRPDC9WCRDQ sought to assemble a rotational Ward identity establishing Euclidean O(4) covariance (axiom OS1) and a full Poincarécovariant Wightman quantum field theory with positive mass gap for four-dimensional SU(N )
+Yang–Mills theory by combining native finite-lattice algebraic mechanisms with external companion inputs. As subsequently identified in programme-wide audits, Version 1’s original framing
+asserted unconditional continuum and Wightman conclusions while depending on unformalized
+non-perturbative renormalization-group, clustering, slow-field expansion, and operator-insertion
+hypotheses.
+
+1.1
+
+Explicit Retraction and Scope Correction of Version 1
+
+This Version 2 is a complete, self-contained mathematical reconstruction. We state explicitly
+what is retracted and what is proved and formally verified:
+• Zero Continuum Yang–Mills, SO(4) Restoration, or Wightman Claims: No
+four-dimensional continuum SU(N ) Yang–Mills existence theorem, no non-perturbative
+continuum limit a → 0, no unconditional or dynamical restoration of continuum SO(4) /
+O(4) covariance (axiom OS1) for interacting non-abelian gauge theories, no Osterwalder–
+Schrader reconstruction of a continuum Wightman theory, and no mass-gap claim is
+proved or asserted in this paper. All such continuum claims from Version 1 are explicitly
+retracted.
+• Retraction of External Conditional Imports: All Version 1 imports of exponential
+clustering, mass-gap bounds, multi-scale Balaban renormalization-group anisotropy decay
+(k)
+(|c6,aniso | ≤ Ca2k ), slow-field operator expansions of the non-abelian Wilson action, and
+insertion integrability remain unproved open hypotheses (Table 1).
+• Complete Mechanization and Elevation of All Genuine Finite-Lattice Mechanisms: Every genuine algebraic, spectral, and discrete-symmetry mechanism native to
+Version 1—together with a complete first-principles theory of Bd -invariants, Symanzik
+isotropic stencils, and sharp finite-lattice counterexamples—is proved from scratch over
+an arbitrary linearly ordered field K in zero-Mathlib Lean 4.36.0 and corroborated 1:1 by
+AST-audited zero-float SymPy/pytest verification:
+1. Exact Bd invariant theory (Theorems 2.1–2.5): strict 1D quadratic isotropy, strict
+2D quartic span {∥p∥42 , I4 (p)}, sharp extremal bounds d1 ≤ I4 /∥p∥42 ≤ 1, harmonicity
+∆p H4 = 0, and exact SO(d) Lie-algebra non-annihilation Lµν H4 ̸≡ 0 (mechanizing
+Version 1’s λµν ̸= 0 quartic mechanism).
+2. Lattice dispersion anisotropy and symmetric-difference errors (Theorems 3.1–3.4):
+real-space-to-momentum-space eigenfunction identity, exact O(a2 ) directional phase2
+2 1
+velocity anisotropy d−1
+12d a ∥p∥2 ( 16 in 4D), certified non-truncated 4D strict separation
+across the Brillouin zone, and Version 1’s exact a2 /6 symmetric-difference constant
+and discrete rotational antisymmetry.
+3
+
+3. Symanzik O(a2 )-improved isotropic stencils (Theorems 4.1–4.4): complete 1-parameter
+classification of all 3-shell O(a2 )-isotropic Laplacians, pure 4D D4 24-cell isotropy,
+critical dimension d = 4 spatial-weight nonnegativity characterization, 4D O(a4 )
+face-splitting, and strict Brillouin-zone positivity of the Symanzik axial stencil.
+4. Finite-lattice Gaussian Ward identity and Cayley SO(2, K) equivalence (Theorems 5.1–
+a2
+4
+2
+5.3): exact Gaussian propagator Ward identity |Lµν Ga | ≤ 12m
+4 ∥p∥2 , exact O(a )
+cancellation under Symanzik improvement, rational Cayley SO(2, K) Lie-algebra-togroup equivalence (mechanizing Version 1’s Lemma 4.4), and Bd + SO(d) =⇒ O(d)
+generation (Version 1’s Corollary 4.3).
+5. Sharp finite-lattice vs. continuum OS/Wightman obstructions (Theorems 6.1–6.3):
+explicit O(1) marginal quartic anisotropy persistence, integer orthogonal rigidity
+O(d, Z) = Bd , Brillouin-zone periodicity, rational Lorentz-boost spectral-ceiling
+overflow above 4d/a2 , finite-volume cyclic order T L = I, finite-dimensional operator
+boundedness, and the arithmetic half n/4n ≤ 1/2n of Version 1’s η 2 | log η| decay.
+
+2
+
+Hypercubic (Bd ) Invariant Theory and Sharp Quartic Anisotropy
+
+Throughout this manuscript, K denotes an arbitrary linearly ordered field (formalized by
+the standalone class OrderedFieldK built directly on Lean 4.36.0 Init’s Lean.Grind.Field
+and OrderedRing, inhabited concretely by Q and modeling R). For p ∈ K d (represented as
+Fin d → K), we define the Euclidean norm powers and hypercubic power-sum invariants
+∥p∥22 :=
+
+d
+X
+
+I4 (p) :=
+
+p2µ ,
+
+µ=1
+
+d
+X
+
+p4µ ,
+
+I6 (p) :=
+
+µ=1
+
+d
+X
+
+H4 (p) := I4 (p) −
+
+p6µ ,
+
+µ=1
+
+3
+∥p∥42 . (1)
+d+2
+
+The hyperoctahedral group Bd = (Z/2Z)d ⋊ Sd of order 2d d! is generated by coordinate sign flips
+(σi p)µ := (−1)δµi pµ and coordinate transpositions (τij p)µ := pswapij (µ) . A function f : K d → K
+is Bd -invariant if f (σi p) = f (p) and f (τij p) = f (p) for all i, j ∈ {1, . . . , d} and p ∈ K d . The
+invariants ∥p∥22 , I4 (p), I6 (p), and H4 (p) are immediately Bd -invariant (norm2Sq_bd_invariant,
+invI4_bd_invariant, harmH4_bd_invariant).
+Theorem 2.1 (Lagrange Identity and Cauchy–Schwarz over K d ). For every d ≥ 0 and a, b ∈ K d ,
+
+
+d
+ X 2 
+2
+(aµ bν − aν bµ ) = 2 
+aµ
+
+d
+X
+
+µ,ν=1
+
+and consequently
+
+µ=1
+
+d
+X
+
+b2ν
+
+−
+
+ν=1
+
+2
+P
+ P
+
+d
+d
+d
+2
+2
+≤
+µ=1 aµ bµ
+µ=1 aµ
+ν=1 bν .
+
+P
+
+
+
+!
+
+d
+X
+
+µ=1
+
+2 
+
+aµ bµ   ,
+
+(2)
+
+[ la gr an ge _i de nt it y_ fi n,ca uc
+
+hy _s ch wa rz _f in ]
+
+Theorem 2.2 (Quadratic Bd -Invariance Forces SO(d) Isotropy). Let d ≥ 1 and let Q(p) =
+Pd
+i,j=1 Aij pi pj be a quadratic form with symmetric matrix Aij = Aji over K. If Q is Bd -invariant,
+then Aij = 0 for all i ̸= j and Aii = A11 for all i; hence
+Q(p) = A11 ∥p∥22
+
+∀p ∈ K d .
+
+(3)
+
+[ qu ad ra ti c_ bd _i nv ar ia nt _i s_ is ot ro pi c]
+
+Proof. For i ̸= j, evaluating Q(ei + ej ) = Q(σj (ei + ej )) = Q(ei − ej ) yields Aii + 2Aij + Ajj =
+Aii − 2Aij + Ajj , whence 4Aij = 0 and Aij = 0 (since char K = 0). Applying τi1 to e1 gives
+Aii = Q(ei ) = Q(e1 ) = A11 .
+4
+
+Table
+1:
+Retraction
+and
+Scope/Formalization
+Boundary
+Ledger
+for
+ARR-2026-2A2CRNRPDC9WCRDQ Version 2. Every proved finite-lattice theorem maps 1:1
+to a zero-Mathlib Lean 4.36.0 declaration and an AST-audited zero-float SymPy/pytest check;
+all continuum Yang–Mills and Wightman claims from Version 1 are explicitly retracted.
+Domain / Claim
+
+Exact Mathematical Status in
+Version 2
+
+Lean 4.36.0 / SymPy
+Artifact
+
+Epistemic
+Tier
+
+4D continuum
+SU(N ) Yang–Mills
+existence, OS1
+restoration,
+Wightman axioms,
+mass gap
+
+RETRACTED. Not proved or
+asserted in Version 2.
+Non-perturbative continuum limit
+a → 0 and RG irrelevance of Wilson
+anisotropy remain open problems
+[6, 2].
+
+Explicitly fenced in Sec. 1.1
+and Sec. 6
+
+Retracted /
+Open
+
+Bd invariant theory:
+deg-2 isotropy, 2D
+quartic span, sharp
+1/d ≤ I4 /∥p∥42 ≤ 1,
+∆H4 = 0,
+Lµν H4 ̸= 0
+
+PROVED unconditionally over any
+linearly ordered field K and all d ≥ 2
+(specializing to d = 2, 3, 4).
+
+HypercubicInvariantTheory
+
+Machineverified (Lean
+4 + SymPy)
+
+Standard 2d-point
+Laplacian dispersion,
+O(a2 ) anisotropy
+d−1
+, non-truncated
+12d
+4D gap, a2 /6
+symmetric difference
+
+PROVED unconditionally over K
+(with abstract
+AnglePair/CosineBracket and
+unconditional Taylor polynomial
+hierarchy).
+
+Symanzik
+O(a2 )-isotropic
+stencils (Mehrstellen,
+4D D4 , axial dist.-2),
+1-parameter family,
+nonnegativity iff
+t ≤ 0 ∧ d(1 − t) ≤ 4
+
+PROVED unconditionally over K
+for all d ≥ 2, including 4D O(a4 )
+face-splitting (1/720) and strict BZ
+momentum positivity.
+
+Gaussian propagator
+Ward identity,
+Symanzik O(a2 )
+Ward cancellation,
+Cayley SO(2, K)
+equivalence,
+Bd + SO(d) ⇒ O(d)
+
+PROVED unconditionally over K,
+with concrete Q non-vacuity
+instantiation at t = 1/2, a = 1/10,
+m = 1.
+
+Sharp obstructions:
+marginal quartic
+persistence,
+O(d, Z) = Bd , BZ
+periodicity, Lorentz
+overflow > 4d/a2 ,
+T L = I, finite-dim
+boundedness
+
+PROVED unconditionally via
+explicit witnesses over K, Z, and Q,
+plus dyadic n/4n ≤ 1/2n arithmetic
+core (prefactor fenced).
+
+5
+
+(17 thms) + SymPy Suite 1
+(|B4 | = 384)
+
+LatticeDispersionAnisotrop
+y (13 thms) + SymPy
+
+Suite 2
+
+SymanzikIsotropicStencil
+
+(14 thms) + SymPy Suite 3
+
+FiniteLatticeGaussianWard
+
+(11 thms) + SymPy Suite 5
+
+RotationalWardAndSymmetryO
+bstructions (11 thms) +
+
+SymPy Suite 4
+
+Machineverified (Lean
+4 + SymPy)
+
+Machineverified (Lean
+4 + SymPy)
+
+Machineverified (Lean
+4 + SymPy)
+
+Machineverified (Lean
+4 + SymPy)
+
+Theorem 2.3 (Strict Two-Dimensionality of Quartic Bd -Invariants). Let d ≥ 2 and let P (p) =
+Pd
+a,b,c,e=1 Tabce pa pb pc pe be a homogeneous quartic form with totally symmetric 4-tensor T (S4 invariant in its indices).
+1. If P is Bd -invariant, then for any distinct indices i0 ̸= j0 , setting c4 := Ti0 i0 i0 i0 and
+c22 := Ti0 i0 j0 j0 , every component with an odd index multiplicity vanishes (Tiiij = Tiijk =
+Tijkl = 0), and identically for all p ∈ K d ,
+P (p) = (c4 − 3c22 )I4 (p) + 3c22 ∥p∥42 .
+
+(4)
+
+2. For every d ≥ 2, the pair {∥p∥42 , I4 (p)} is linearly independent: α∥p∥42 + βI4 (p) = 0 for all
+p ∈ K d implies α = β = 0. Hence dimK Poly4 (K d )Bd = 2.
+[ qu ar ti c_ bd _i nv ar ia nt _t wo _d im en si on al _s pa n,qu ar ti c_ bd _b as is _l in ea rl y_ in de
+pe nd en t]
+
+Proof sketch (fully mechanized). Single sign-flip polarization P (p) − P (σj p) = 0 annihilates all
+monomials of odd degree in pj . Evaluating at p = xei + ej (x = 1, 2) gives 4(x3 Tiiij + xTijjj ) = 0,
+forcing Tiiij = 0. Double sign-flip polarization in (j, k) at p = ei + ej + ek collapses via S4
+symmetry (mechanized through a 6-step adjacent-swap bubble-sort network sort4 proving
+isSym4_eq_of_count) to 12Tiijk = 0, while triple polarization in (j, k, l) at p = ei + ej + ek + el
+collapses to 24Tijkl = 0. Coordinate transpositions then equate all Taaaa = c4 and all Taabb = c22
+(a ̸= b). Summing the three pair partitions (a = b, c = e), (a = c, b = e), (a = e, b = c) over
+K d yields P (p) = (c4 − 3c22 )I4 (p) + 3c22 ∥p∥42 . Linear independence follows by evaluating at e1
+(α + β = 0) and e1 + e2 (4α + 2β = 0).
+Theorem 2.4 (Sharp Quartic and Sextic Extremal Bounds). For every d ≥ 1 and p ∈ K d :
+1. Exact sum-of-squares lower bound: 2(d I4 (p) − ∥p∥42 ) =
+
+2 2
+2
+µ,ν=1 (pµ − pν ) ≥ 0, so
+
+Pd
+
+1
+∥p∥42 ≤ I4 (p) ≤ ∥p∥42 ,
+d
+where the upper bound follows from ∥p∥42 − I4 (p) =
+
+(5)
+
+2 2
+µ̸=ν pµ pν ≥ 0.
+
+P
+
+2. Sharp attainment and directional spread: The lower bound 1/d is attained identically
+on the body diagonal 1d = (1, . . . , 1), the upper bound 1 is attained identically on every
+1
+2
+coordinate axis ek , and the exact extremal spread is 1 − d1 = d−1
+d (giving 2 in d = 2, 3 in
+1
+3
+d = 3, and 4 with lower ratio 4 in d = 4).
+3. Sharp sextic bounds: d12 ∥p∥62 ≤ I6 (p) ≤ ∥p∥62 .
+[ in vI 4_ sh ar p_ lo we r_ bo un d,in vI 4_ lo we r_ bo un d_ at ta in ed _d ia go na l,in vI 4_ sh ar p_
+up pe r_ bo un d,
+in vI 4_ up pe r_ bo un d_ at ta in ed _a xi s,in vI 4_ di re ct io na l_ ra ti o_ sp re ad ,i nv I4 _4 d_ sh
+ar p_ bo un ds ,i nv I6 _s ha rp _b ou nd s]
+
+Theorem 2.5 (Canonical Traceless Hypercubic Harmonic H4 and SO(d) Lie Derivative). Let
+d ≥ 1 and define the algebraic SO(d) rotation generator Lµν f (p) := pµ ∂ν f (p) − pν ∂µ f (p).
+1. Exact harmonicity and extremal values: ∆p H4 (p) =
+On coordinate axes and the body diagonal,
+H4 (e1 )
+d−1
+=
+,
+4
+d+2
+∥e1 ∥2
+
+2
+d
+µ=1 ∂µ H4 (p) = 0 identically on K .
+
+Pd
+
+H4 (1d )
+2(d − 1)
+=−
+4
+d(d + 2)
+∥1d ∥2
+
+(specializing in d = 4 to +1/2 on coordinate axes and −1/4 on the body diagonal).
+6
+
+(6)
+
+2. Rotation annihilation vs. non-annihilation: For all µ, ν and p ∈ K d ,
+Lµν (∥p∥22 ) = 0,
+
+Lµν (∥p∥42 ) = 0,
+
+Lµν I4 (p) = Lµν H4 (p) = 4pµ pν (p2ν − p2µ ).
+
+(7)
+
+Whenever µ ̸= ν, the witness w = eµ + 2eν satisfies Lµν H4 (w) = 24 ̸= 0.
+[ ha rm H4 _h ar mo ni c_ an d_ ex tr em al s,so _r ot at io n_ an ni hi la te s_ is o_ no t_ H4 ]
+
+Figure 1 illustrates the angular behavior of I4 , H4 , and L01 H4 together with the dimension
+scaling of the sharp extremal ratios and O(a2 ) dispersion spreads established in Sections 2 and 3.
+(a) Quartic B -Invariants & L H (Thms 2.4, 2.5, 5.2)
+2
+
+01
+
+(b) Dimension Scaling & 4D Exact Constants (Thms 2.4, 3.3)
+
+4
+
+0.50
+0.25
+
+0.6
+
+Diagonal min I /‖p‖ = 1/d
+Directional spread (d − 1)/d
+O(a ) dispersion spread d −d
+
+−0.25
+−0.50
+
+̂ ‖n‖̂ 42 (d = 2)
+I4(n)/
+
+̂ ‖n‖̂ 42 (d = 2)
+H4(n)/
+
+−0.75
+
+4
+
+d = 4 : 1/16
+
+4
+
+0.00
+
+4
+2
+
+2
+
+1
+
+12
+
+0.4
+0.2
+
+3-4-5 witness (337/625)
+
+0
+
+10
+
+20
+
+30
+
+40
+
+50
+
+60
+
+70
+
+Azimuthal angle θ in (p , p )-plane (deg)
+0
+
+80
+
+0.0
+
+90
+
+1
+
+2
+
+3
+
+4
+
+Lattice dimension d
+
+0.06
+0.05
+0.04
+
+d = 4 : 1/4
+
+L01H4(n)̂
+
+−1.00
+
+12
+
+0.07
+
+0.8
+
+2
+
+Normalized I ratio / spread
+
+0.75
+
+Relative O(a ) dispersion spread d −d
+
+1
+
+1.00
+
+Normalized invariant / Lie derivative
+
+0.08
+
+1.0
+
+5
+
+6
+
+0.03
+
+Figure 1: Hypercubic quartic invariants and dimension scaling. (a) Azimuthal profile in the
+(p0 , p1 )-plane of I4 (n̂)/∥n̂∥42 , the traceless harmonic H4 (n̂)/∥n̂∥42 , and its SO(2) Lie derivative
+L01 H4 , marking the exact 3-4-5 rational witness 337/625 (Theorems 2.4, 2.5, 5.2). (b) Dimension
+scaling of the body-diagonal minimum 1/d, directional spread (d−1)/d, and O(a2 ) phase-velocity
+dispersion spread d−1
+12d highlighting the 4D constants 1/4 and 1/16 (Theorems 2.4, 3.3).
+
+3
+
+Lattice Dispersion Anisotropy and Symmetric-Difference Error Constants
+
+To remain strictly zero-Mathlib and zero-axiom while bridging real-space finite differences to
+momentum-space symbols, we abstract trigonometric pairs over K via AnglePairK (a pair
+(c, s) : K → K satisfying c(0) = 1, s(0) = 0, even/odd parity, angle-addition laws, and
+c(x)2 + s(x)2 = 1) and CosineBracketK (which adjoins the universal alternating Taylor brackets
+4
+4
+3
+3
+x6
+x5
+x2 − x12 ≤ 2(1 − c(x)) ≤ x2 − x12 + 360
+and x − x6 ≤ s(x) ≤ x − x6 + 120
+for x ≥ 0, valid for all
+x ∈ R). All truncated polynomial theorems hold unconditionally over every ordered field K with
+no trigonometric hypothesis.
+On K d at spacing a > 0, the standard 2d-point hypercubic lattice Laplacian and symmetric
+difference operator are
+(∆a ψ)(x) :=
+
+d
+
+1 X
+2ψ(x)−ψ(x+aeµ )−ψ(x−aeµ ) ,
+2
+a µ=1
+
+(Dµs ψ)(x) :=
+
+ψ(x + aeµ ) − ψ(x − aeµ )
+.
+2a
+(8)
+
+Theorem 3.1 (Real-Space Eigenfunction Identity, Spectral Ceiling, and Bd -Invariance). For
+any An gl eP ai rK , a > 0, and p, x ∈ K d :
+b (p) ψ (x) with exact symbol
+1. On the plane wave ψp (x) := c(⟨p, x⟩), (∆a ψp )(x) = ∆
+a
+p
+b (p) := 2
+∆
+a
+
+d
+X
+
+a2 µ=1
+7
+
+1 − c(apµ ) .
+
+
+(9)
+
+b (p) ≤ 4d for all p ∈ K d , and ∆
+b is strictly B -invariant.
+2. 0 ≤ ∆
+a
+a
+d
+a2
+[ di sc re te _l ap la ci an _p la ne _w av e_ ei ge nv al ue ,l at ti ce _l ap la ci an _n on ne g_ an d_ ce
+il in g,la tt ic e_ la pl ac ia n_ bd _i nv ar ia nt ]
+
+Theorem 3.2 (Exact Two-Sided Taylor Brackets and Unconditional Polynomial Hierarchy).
+a2
+2
+b (4)
+b
+b (4)
+Let ∆
+a (p) := ∥p∥2 − 12 I4 (p) and R6 (a, p) := ∆a (p) − ∆a (p).
+1. Under Co si ne Br ac ke tK , for all a > 0 and p ∈ K d ,
+b (4) (p) ≤ ∆
+b (p) ≤ ∆
+b (4) (p) +
+∆
+a
+a
+a
+
+a4
+I6 (p),
+360
+
+0 ≤ R6 (a, p) ≤
+
+a4
+∥p∥62 .
+360
+
+(10)
+
+2. Unconditionally over any ordered field K, for all x ∈ K with x2 ≤ 30 (covering the entire
+Brillouin zone [−π, π] since π 2 < 10 < 30), the alternating Taylor polynomials T2k (x) of
+2(1 − cos x) satisfy T4 (x) ≤ T8 (x) ≤ T6 (x) ≤ T2 (x).
+[ la tt ic e_ la pl ac ia n_ ta yl or _b ra ck et ,t ay lo r_ al te rn at in g_ un co nd it io na l_ br ac ke
+ts ]
+
+Theorem 3.3 (Sharp O(a2 ) Phase-Velocity Anisotropy and Non-Truncated 4D Separation).
+Let d ≥ 1 and a > 0.
+1. Sharp envelope: For all p ∈ K d ,
+∥p∥22 −
+
+2
+a2
+b (4) (p) ≤ ∥p∥2 − a ∥p∥4 .
+∥p∥42 ≤ ∆
+a
+2
+2
+12
+12d
+
+(11)
+
+2. Exact directional spread: At fixed norm squared ρ = ∥pdiag ∥22 = dr2 (r ̸= 0), the relative
+phase-velocity anisotropy between the body diagonal and coordinate axis is
+2
+
+(4)
+
+b a (p
+ρ − a12 ρ2
+∆
+d−1 2
+diag )
+−
+=
+a ρ,
+ρ
+ρ
+12d
+
+(12)
+
+1 2
+1 2
+1 2
+evaluating to 24
+a ρ (d = 2), 18
+a ρ (d = 3), and 16
+a ρ (d = 4). In d = 4, the squareroot-free equal-norm pair paxis = (2r, 0, 0, 0) and pdiag = (r, r, r, r) (ρ = 4r2 ) satisfies
+1 2 2
+b (4)
+b (4)
+∆
+a (pdiag ) − ∆a (paxis ) = 16 a ρ identically.
+
+3. Certified non-truncated 4D separation: Under Co si ne Br ac ke tK , for all a > 0, r ̸= 0,
+and a2 ρ = 4a2 r2 < 45
+2 (which covers every axis ray in the 4D Brillouin zone since
+2
+2
+2a|r| ≤ π =⇒ 4a r ≤ π 2 < 10 < 22.5),
+b (p
+b
+∆
+a diag ) − ∆a (paxis ) ≥
+
+1 4 3
+1 2 2
+a ρ −
+a ρ > 0.
+16
+360
+
+(13)
+
+[ di sp 4_ sh ar p_ di re ct io na l_ en ve lo pe ,d is p4 _e xa ct _a ni so tr op y_ sp re ad ,
+di sp 4_ an is ot ro py _d im en si on s_ 2_ 3_ 4,no nl in ea r_ di sp er si on _s tr ic t_ an is ot ro py _4
+d]
+
+Theorem 3.4 (Symmetric-Difference a2 /6 Constant and Sharp Lie-Algebra Variation Bound).
+Let a > 0 and µ, ν ∈ {1, . . . , d}.
+1. Under Co si ne Br ac ke tK , for pµ ≥ 0, Dµs s(⟨p, ·⟩)(x) =
+−
+
+s(apµ )
+a c(⟨p, x⟩) and
+
+a2 3
+s(apµ )
+a2
+a4 5
+pµ ≤
+− pµ ≤ − p3µ +
+p ,
+6
+a
+6
+120 µ
+
+(14)
+
+recovering Version 1’s exact a2 /6 discretization constant. The discrete rotational generator
+(a)
+(a)
+(a)
+(a)
+(Lµν ψ)(x) := xµ (Dνs ψ)(x)−xν (Dµs ψ)(x) is strictly antisymmetric (Lµν = −Lνµ , Lµµ = 0).
+8
+
+(4)
+
+2
+
+2
+
+b a (p) = − a p p (p2 − p2 ) = − a L H (p). Using
+2. For the O(a2 ) dispersion symbol, Lµν ∆
+µ
+3 µ ν ν
+12 µν 4
+the pure-algebraic identity
+
+(x2 + y 2 )4 − 16x2 y 2 (y 2 − x2 )2 = (x2 − y 2 )2 − 4x2 y 2
+(4)
+
+2
+
+≥ 0,
+
+(15)
+
+2
+
+b a (p)| ≤ a ∥p∥4 for all µ ̸= ν and p ∈ K d .
+we obtain the sharp bound |Lµν ∆
+2
+12
+[ sy mm et ri c_ di ff er en ce _p la ne _w av e_ an d_ a2 _o ve r_ 6,di sc re te _r ot at io na l_ ge ne ra
+to r_ an ti sy mm et ry ,
+di sp 4_ ro ta ti on al _v ar ia ti on _e xa ct ,d is p4 _r ot at io na l_ va ri at io n_ sh ar p_ bo un d]
+
+4
+
+Symanzik O(a2 )-Improved Isotropic Stencils and the Critical
+Dimension d = 4
+2
+
+To cancel the O(a2 ) hypercubic anisotropy term − a12 I4 (p), we consider the three elementary
+Bd -invariant lattice shells on aZd : nearest neighbors (Shell 1, 2d
+√ offsets ±eµ ), axial distance-2
+neighbors (Shell 2, 2d offsets ±2eµ ), and face-diagonal distance- 2 neighbors (Shell 3, 2d(d − 1)
+offsets ±eµ ± eν for µ ̸= ν). Their exact momentum-space symbols are
+b (1) (p) =
+∆
+a
+b (diag) (p) =
+∆
+a
+
+d
+
+2 X
+1 − c(apµ ) ,
+2
+a µ=1
+
+b (2,ax) (p) =
+∆
+a
+
+d
+
+2 X
+1 − c(2apµ ) ,
+2
+a µ=1
+
+
+1 X
+2 − c(a(pµ + pν )) − c(a(pµ − pν )) .
+2
+a µ̸=ν
+
+(16)
+(17)
+
+Theorem 4.1 (Face-Diagonal Summation Identities and Pure 4D D4 Fourth-Order Isotropy). On
+(2,ax)
+(diag)
+plane waves ψp (x) = c(⟨p, x⟩), the real-space operators ∆a
+and ∆a
+have exact eigenvalues
+(2,ax)
+(diag)
+d
+b
+b
+∆a
+(p) and ∆a
+(p). Moreover, for every d ≥ 1 and p ∈ K ,
+
+1 X
+(pµ + pν )2 + (pµ − pν )2 = 2(d − 1)∥p∥22 ,
+2 µ̸=ν
+
+(18)
+
+
+1 X
+(pµ + pν )4 + (pµ − pν )4 = 6∥p∥42 + 2(d − 4)I4 (p),
+2 µ̸=ν
+
+(19)
+
+
+1 X
+(pµ + pν )6 + (pµ − pν )6 = 30∥p∥22 I4 (p) + (2d − 32)I6 (p).
+2 µ̸=ν
+
+(20)
+
+In particular, at the critical dimension d = 4 (where the 24 face-diagonal offsets form the D4
+root system / 24-cell [3]), the coefficient 2(d − 4) vanishes identically, so the pure face-diagonal
+b (diag)
+(p) has zero I4 (p) anisotropy by itself:
+stencil 16 ∆
+a
+
+1
+a2
+a4
+shellDiagT64 (a, p) = ∥p∥22 − ∥p∥42 +
+5∥p∥22 I4 (p) − 4I6 (p) .
+6
+12
+360
+
+(21)
+
+[ sh el l2 _p la ne _w av e_ ei ge nv al ue ,s he ll Di ag _p la ne _w av e_ ei ge nv al ue ,
+sh el lD ia g_ de gr ee 2_ de gr ee 4_ de gr ee 6_ id en ti ti es ,d 4_ fa ce _d ia go na l_ pu re _i so tr
+op y]
+
+Theorem 4.2 (Universal Mehrstellen Stencil, d ≥ 5 Negativity Obstruction, and 4D O(a4 )
+Face-Splitting). Combining Shell 1 with weight w1 = 4−d
+3 and Shell 3 with universal weight
+1
+wdiag = 6 :
+1. For every d ≥ 1, both I4 (p) and all d-dependence cancel identically through O(a4 ):
+
+4−d
+1
+a2
+a4
+shell1T6(a, p) + shellDiagT6d (a, p) = ∥p∥22 − ∥p∥42 +
+5∥p∥22 I4 (p) − 4I6 (p) .
+3
+6
+12
+360
+(22)
+
+9
+
+2. Explicitly, (w1 , wdiag ) equals ( 23 , 61 ) in d = 2 (9-point Mehrstellen stencil [12]), ( 13 , 16 ) in
+d = 3 (19-point stencil), and (0, 16 ) in d = 4 (25-point D4 stencil). For every d ≥ 5,
+w1 = 4−d
+3 < 0.
+3. In d = 4, the normalized O(a4 ) residual (5∥p∥22 I4 (p) − 4I6 (p))/∥p∥62 accidentally coincides
+on the coordinate axis (2, 0, 0, 0) and the body diagonal (1, 1, 1, 1) (both equal to 1), yet jumps
+to 32 on the 2-face diagonal (1, 1, 0, 0), demonstrating genuine residual O(a4 ) anisotropy of
+a4
+magnitude 720
+∥p∥62 .
+[ me hr st el le n_ is ot ro pi c_ st en ci l_ ca nc el la ti on ,m eh rs te ll en _e xp li ci t_ d2 _d 3_ d4
+_w ei gh ts ,
+me hr st el le n_ d5 _p os it iv it y_ ob st ru ct io n,me hr st el le n_ 4d _o 4_ ax is _d ia go na l_ co in
+ci de nc e_ an d_ fa ce _s pl it ti ng ]
+
+Theorem 4.3 (Symanzik Axial Distance-2 Stencil: Full O(a2 ) Cancellation and Momentum
+1 b (2,ax)
+b Sym,ax (p) := 4 ∆
+b (1)
+Positivity). Define the Symanzik axial improved Laplacian ∆
+(p)
+a
+3 a (p) − 12 ∆a
+[14].
+1. Full O(a2 ) cancellation: For every d ≥ 1, both I4 (p) and ∥p∥42 cancel identically at
+4
+1
+O(a2 ), leaving 43 shell1T6(a, p)− 12
+shell2T6(a, p) = ∥p∥22 − a90 I6 (p), whose O(a4 ) normalized
+2 −1
+1
+4
+1
+4
+4
+directional spread is d90d
+2 a ∥p∥2 ( 120 in 2D, 405 in 3D, 96 in 4D).
+2. Strict Brillouin-zone momentum-space positivity: Despite the negative spatial weight
+1
+c2 = − 12
+< 0, the exact double-angle factorization 1 − c(2x) = 2(1 − c(x))(1 + c(x)) yields
+b Sym,ax (p) =
+∆
+a
+
+d
+ 7 − c(apµ )
+2 X
+b (1) (p) ≥ 0
+1 − c(apµ )
+≥∆
+a
+2
+a µ=1
+6
+
+(23)
+
+everywhere on K d (zero tree-level ghosts or doublers).
+3. Non-truncated O(a4 ) envelope: Under Co si ne Br ac ke tK , for all a > 0 and p ∈ K d ,
+∥p∥22 −
+
+4 4
+b Sym,ax (p) ≤ ∥p∥2 + 1 a4 I (p).
+a I6 (p) ≤ ∆
+6
+a
+2
+135
+270
+
+(24)
+
+[ sy ma nz ik _a xi al _s te nc il _f ul l_ o2 _c an ce ll at io n,sy ma nz ik _a xi al _m om en tu m_ po si
+ti vi ty ,
+sy ma nz ik _a xi al _o 4_ di re ct io na l_ sp re ad ,s ym an zi k_ ax ia l_ no n_ tr un ca te d_ o4 _b ra ck
+et ]
+
+Theorem 4.4 (Complete One-Parameter Classification and Spatial-Weight Nonnegativity).
+b (1)
+b (2,ax) + w
+b (diag) in dimension d ≥ 2.
+Consider any 3-shell linear combination w1 ∆
+a + c2 ∆a
+diag ∆a
+1. Normalization (∥p∥22 coefficient = 1) and O(a2 ) isotropy (I4 (p) coefficient = 0) hold if and
+only if there exists t ∈ K such that
+w1 (t) =
+
+4 − d(1 − t)
+,
+3
+
+c2 (t) = −
+
+t
+,
+12
+
+wdiag (t) =
+
+1−t
+,
+6
+
+(25)
+
+2
+4
+producing the purely SO(d)-isotropic O(a2 ) symbol ∥p∥22 − 1−t
+12 a ∥p∥2 , interpolating between
+Mehrstellen (t = 0) and Symanzik axial (t = 1).
+
+2. All three spatial weights (w1 (t), c2 (t), wdiag (t)) are simultaneously nonnegative if and only
+if t ≤ 0 and d(1 − t) ≤ 4. Consequently:
+• for d = 2, the nonnegative-weight family is the interval t ∈ [−1, 0];
+10
+
+• for d = 3, it narrows to t ∈ [− 31 , 0];
+• for d = 4, t = 0 is unique (the pure 24-cell D4 face-diagonal stencil w1 = c2 = 0,
+wdiag = 16 );
+• for every d ≥ 5, the nonnegative-weight set is strictly empty.
+[ on e_ pa ra me te r_ is ot ro pi c_ fa mi ly _c la ss if ic at io n,is ot ro pi c_ fa mi ly _n on ne g_ we
+ig ht s_ ch ar ac te ri za ti on ]
+
+Figure 2 plots the 1-parameter spatial-weight phase diagram and compares the 4D directional
+anisotropy across the standard 8-point, 24-cell D4 , and Symanzik axial stencils.
+
+Symanzik axial (t = 1, c2 = −1/12)
+
+Nearest-neighbor weight w1(t)
+
+1.5
+1.0
+0.5
+0.0
+
+− t)
+d = 2: w1(t) = 4 − 2(1
+3
+
+−0.5
+
+Unique 4D D4 (t = 0,4w− 13(1=−0t))
+d = 3: w1(t) =
+
+3
+
+− t)
+d = 4: w1(t) = 4 − 4(1
+3
+
+−1.0
+
+− t)
+d = 5: w1(t) = 4 − 5(1
+3
+c2(t) =
+
+−1.0
+
+−0.5
+
+0.0
+
+Affine family parameter t
+
+0.5
+
+−t/12 ≥ 0 (t ≤ 0)
+
+(b) 4D Directional Anisotropy: O(a2) vs. O(a4) (Thms 3.3, 4.2, 4.3)
+Relative directional anisotropy |Δ1 − Δ2|/‖p‖22
+
+(a) 1-Parameter O(a2)-Isotropic Stencil Family (Thm 4.4)
+
+1.0
+
+10−1
+10−2
+10−3
+10−4
+10−5
+10−6
+
+Std. 8-pt |Δdiag − Δaxis|/ρ ∼ 161 a2ρ
+1 a 4ρ 2
+D4 24-cell |Δface − Δaxis|/ρ ∼ 720
+Symanzik axial |Δdiag − Δaxis|/ρ ∼ 961 a4ρ2
+
+10−7
+10−8
+
+0.2
+
+0.4
+
+0.6
+
+0.8
+
+1.0
+
+1.2
+
+Dimensionless momentum a‖p‖2 in d = 4
+
+1.4
+
+1.6
+
+Figure 2: Symanzik O(a2 )-isotropic stencil classification and 4D anisotropy reduction. (a) Affine
+1-parameter family w1 (t) = 4−d(1−t)
+showing the nonnegative-weight region (t ≤ 0, w1 ≥ 0),
+3
+collapsing to the unique 4D D4 point (t = 0, w1 = 0) and becoming empty for d ≥ 5 (Theorem 4.4).
+1 2
+(b) 4D relative directional anisotropy versus a∥p∥2 : standard 8-point scaling 16
+a ρ (Theorem 3.3)
+1 4 2
+1 4 2
+4
+versus O(a ) scaling 720 a ρ (D4 face-splitting, Theorem 4.2) and 96 a ρ (Symanzik axial,
+Theorem 4.3).
+
+5
+
+Finite-Lattice Gaussian Ward Identity and Cayley SO(2, K)
+Equivalence
+
+We now mechanize the exact momentum-space Gaussian propagator Ward identity and the
+algebraic Lie-algebra-to-group equivalence from Version 1, sharpening them into exact rational
+2 −1 and its O(a2 )-isotropic counterpart
+b (4)
+identities over K. Define Ga (p) := (∆
+a (p) + m )
+1−t 2
+2
+4
+2 −1
+Giso,t
+a (p) := (∥p∥2 − 12 a ∥p∥2 + m ) .
+Theorem 5.1 (Gaussian Propagator Ward Identity, BZ Nonnegativity, and Symanzik Cancellation). For every d ≥ 2, a, m ∈ K, and µ, ν ∈ {1, . . . , d}:
+1. Exact Ward identity:
+Lµν Ga (p) =
+
+a2 pµ pν (p2ν − p2µ )
+a2
+Lµν H4 (p)
+=
+.
+(4)
+b (4)
+b
+2
+2
+3 (∆
+12
+(∆a (p) + m2 )2
+a (p) + m )
+
+(26)
+
+2. Brillouin-zone nonnegativity and sharp O(a2 ) bound: Whenever a2 p2µ ≤ 12 for all µ
+(4)
+
+(4)
+
+b a (p) ≥ 0. For every p with ∆
+b a (p) ≥ 0, m > 0, and µ ̸= ν,
+(covering [−π/a, π/a]d ), ∆
+
+|Lµν Ga (p)| ≤
+11
+
+a2
+∥p∥42 .
+12m4
+
+(27)
+
+3. Symanzik O(a2 ) Ward cancellation: For every t ∈ K, Lµν Giso,t
+a (p) = 0 identically.
+[ ga us si an _p ro pa ga to r_ wa rd _i de nt it y,di sp 4_ no nn eg _o n_ br il lo ui n_ zo ne ,
+ga us si an _p ro pa ga to r_ o_ a2 _w ar d_ bo un d,sy ma nz ik _g au ss ia n_ pr op ag at or _o 2_ wa rd _v
+an is he s]
+
+Theorem 5.2 (Rational Cayley SO(2, K) Group Law and Lie-Algebra-to-Group Equivalence).
+
+1
+2
+2
+Define the rational Cayley/Weierstrass rotation R(t)(x, y) := 1+t
+2 (1−t )x−2ty, 2tx+(1−t )y
+for t ∈ K.
+1. R(t) is orthogonal with det R(t) = 1, preserves ∥p∥22 and ∥p∥42 identically,
+ and obeys the
+
+t1 +t2
+−1
+exact group law R(0) = I, R(−t) = R(t) , and R(t1 )R(t2 ) = R 1−t1 t2 for t1 t2 ̸= 1.
+2. Exact finite-rotation I4 defect: For every t ∈ K,
+I4 (R(t)e1 ) = 1−
+
+8t2 (1 − t2 )2
+,
+(1 + t2 )4
+
+I4 (R(1/2)e1 ) =
+
+337
+,
+625
+
+I4 (R(1/2)e1 )−I4 (e1 ) = −
+
+288
+.
+625
+(28)
+
+3. Algebraic Lie-algebra-to-group equivalence: For any B2 -invariant quartic P (x, y) = α(x2 +
+y 2 )2 + β(x4 + y 4 ), finite invariance P (R(t)(x, y)) = P (x, y) for all t, x, y ∈ K holds if and
+only if L01 P ≡ 0, if and only if β = 0.
+4. Bd + SO(d) =⇒ O(d) generation: For any group action with determinant homomorphism
+into {±1} containing a reflection r with det r = −1, invariance under r and SO = {g :
+det g = 1} implies invariance under all g with det g ∈ {±1}.
+[ ca yl ey _r at io na l_ so 2_ or th og on al _a nd _d et ,c ay le y_ so 2_ gr ou p_ la w,ca yl ey _s o2 _i
+nv I4 _e xa ct _d ef ec t,
+li e_ al ge br a_ if f_ ca yl ey _s o2 _i nv ar ia nc e_ qu ar ti c,bd _p lu s_ so _g en er at es _o d]
+
+Theorem 5.3 (Concrete 3-4-5 Finite-Rotation Ward Witness and Rational Non-Vacuity). At
+t = 1/2, R(1/2)e1 = (3/5, 4/5) produces the exact finite-rotation Gaussian Ward breaking
+Ga (R(1/2)e1 ) − Ga (e1 ) =
+
+−24a2 /625
+2
+
+2
+
+2
+1 − a12 + m2 1 − 337a
+7500 + m
+
+
+
+ ̸= 0
+
+(a ̸= 0).
+
+(29)
+
+Instantiating Or de re dF ie ld Ra t at a = 1/10, m = 1 yields the exact rational difference
+345600
+− 3597691537
+, certifying non-vacuity of the entire algebraic hierarchy over Q.
+[ ga us si
+an _w ar d_ ex ac t_ 3_ 4_ 5_ fi ni te _r ot at io n_ br ea ki ng ,r at _n on va cu it y_ in st an ti at io n_
+wi tn es s]
+
+6
+
+Sharp Finite-Lattice vs. Continuum OS/Wightman Obstructions
+
+Having proved the positive algebraic and O(a2 ) Symanzik cancellation theorems, we now prove
+via explicit counterexamples why finite-lattice symmetry and O(a2 ) kinetic isotropy do not imply
+continuum SO(4) restoration or the Wightman axioms.
+Theorem 6.1 (Marginal Quartic Anisotropy Persistence and Anisotropic Stiffness Obstructions).
+2
+Let d ≥ 2 and consider the cubic-anisotropy potential V (ϕ) := m2 ∥ϕ∥22 + g40 ∥ϕ∥42 + gcub
+4 I4 (ϕ) [1]
+paired with any O(a2 )-isotropic Symanzik kinetic term.
+1. V is strictly Bd -invariant, yet Lµν V (ϕ) = gcub ϕµ ϕν (ϕ2ν − ϕ2µ ) is strictly nonzero whenever
+gcub ̸= 0 (witness w = e1 + 2e2 gives L01 V (w) = 6gcub ̸= 0).
+12
+
+2. The normalized quartic axis-vs.-diagonal gap equals d−1
+4d gcub , and in d = 4 the equalnorm pair (2r, 0, 0, 0) vs. (r, r, r, r) gives V (2r, 0, 0, 0) − V (r, r, r, r) = 3gcub r4 —completely
+independent of lattice spacing a > 0 and strictly homogeneous of degree 4 under UV
+rescaling ϕ 7→ λϕ. Thus Bd invariance plus O(a2 ) kinetic isotropy does not restore SO(d)
+as a → 0 unless gcub (a) → 0 dynamically.
+3. Similarly, relaxing coordinate-swap symmetry τij to (Z/2Z)d yields the diagonal quadratic
+P
+form Qc (p) = µ cµ p2µ , which is (Z/2Z)d -invariant yet breaks SO(d) at O(1) via Lµν Qc (p) =
+2(cν − cµ )pµ pν ̸= 0 whenever cµ ̸= cν .
+[ an is ot ro pi c_ qu ar ti c_ co up li ng _p er si st en ce ,a ni so tr op ic _q ua rt ic _4 d_ an d_ sc al
+e_ in va ri an ce ,
+an is ot ro pi c_ qu ad ra ti c_ st if fn es s_ pe rs is te nc e]
+
+Theorem 6.2 (Integer Orthogonal Rigidity O(d, Z) = Bd and Pythagorean Witness). Every
+P
+2 = 1 and P R
+orthogonal integer matrix R ∈ Md (Z) satisfying µ Rµν
+µ µν1 Rµν2 = 0 (ν1 ̸= ν2 ) is
+a signed permutation matrix: there exist an injection π : Fin d → Fin d and signs σν ∈ {±1}
+such that Rµν = σν δµ,π(ν) . Consequently, no continuous subgroup of SO(d) preserves aZd at
+!
+3
+−4
+fixed a > 0. Concretely, the rational rotation R3,4,5 = 15
+∈ SO(2, Q) preserves ∥p∥22
+4 3
+identically yet maps (1, 0) 7→ (3/5, 4/5) ∈
+/ Z2 . [ in te ge r_ or th og on al _m at ri x_ is _s ig ne d_
+pe rm ut at io n,py th ag or ea n_ ro ta ti on _b re ak s_ in te ge r_ la tt ic e]
+
+Theorem 6.3 (Brillouin-Zone Periodicity, Lorentz Boost Spectral-Ceiling Overflow, and
+Finite-Volume Obstructions). At any fixed lattice spacing a > 0 or finite box side L ≥ 1:
+b (p + T e ) = ∆
+b (p) whereas
+1. Brillouin-zone periodicity: If c(x + T ) = c(x) (T > 0), then ∆
+a
+a
+a µ
+∥p + Ta eµ ∥22 > ∥p∥22 for pµ ≥ 0.
+
+against Wightman spectrum condition: Rational Lorentz boosts
+2. Lorentz boost overflow
+
+2
+2
+(γ, βγ) = u 2u+1 , u 2u−1 (u ̸= 0) satisfy γ 2 − (βγ)2 = 1 and preserve the relativistic mass
+shell E ′2 − p′2 = E 2 − p2 = m2 . Yet for every d ≥ 1, a > 0, and m > 0, the explicit
+4
+rational boost u = m
+(1 + a4d2 ) + 4 > 1 yields boosted momentum p′ = (βγ)m satisfying
+4d
+b (p)
+≥∆
+∀p ∈ K d .
+(30)
+a
+a2
+Hence no Lorentz-covariant unbounded mass-shell hyperboloid (required by the Wightman
+spectrum condition spec(P ) ⊂ V + [13]) can exist at fixed a > 0.
+p′2 >
+
+3. Finite-volume discreteness and boundedness: On a finite periodic lattice Fin L, the cyclic
+translation operator T (x) = (x + 1) mod L satisfies T L = I, and every finite-dimensional
+diagonal operator H with spectrum λ : Fin N → K obeys |⟨ψ, Hψ⟩| ≤ M ∥ψ∥22 with
+P
+M= N
+i=1 |λi | < ∞, obstructing unbounded continuum generators.
+4. Dyadic decay arithmetic (Version 1 Theorem 4.2 core): For every n ∈ N, n ≤ 2n implies
+n
+1
+2
+−n while
+4n ≤ 2n ; this certifies the elementary arithmetic factor ηn | log2 ηn | → 0 at ηn = 2
+leaving any dynamical Yang–Mills prefactor C(ΛYM ) unproved and explicitly fenced.
+[ br il lo ui n_ zo ne _p er io di ci ty _o bs tr uc ti on ,l or en tz _b oo st _e xc ee ds _l at ti ce _s pe
+ct ra l_ ce il in g,
+fi ni te _v ol um e_ di sc re te _t ra ns la ti on _o rd er ,f in it e_ di me ns io na l_ di ag on al _o pe
+ra to r_ bo un de d,
+dy ad ic _e ta 2_ lo g_ va ni sh in g_ ce rt if ic at e,wi gh tm an _o s_ fi ni te _l at ti ce _v s_ co nt in
+uu m_ se pa ra ti on ]
+
+Figure 3 contrasts the O(1) marginal quartic persistence against O(a2 ) standard Gaussian
+and O(a4 ) Symanzik breaking, and visualizes the rational Lorentz-boost overflow above the 4D
+lattice spectral ceiling 4d/a2 .
+13
+
+(a) Scaling Dichotomy: O(1) vs. O(a2) vs. O(a4)
+
+40
+
+(b) Lorentz Boost Overflow vs. Lattice Ceiling (Thm 6.3)
+Boosted momentum squared p (u)2 = ( u 2−u 1 m)2
+4D lattice ceiling 4d/a2 = 25 (a = 0.8)
+Forbidden overflow (p 2 > 4d/a2)
+0
+
+10−2
+
+35
+
+10−4
+
+30
+
+2
+
+0
+
+0
+
+Momentum squared p 2
+
+Rotational symmetry breaking magnitude
+
+100
+
+10−6
+10−8
+10−10
+10−12
+10−14
+10−16
+10−3
+
+Marginal gcub = 0.1 persistence: O(1) (Thm 6.1)
+Std. Gaussian 3-4-5 Ward breaking: Θ(a2) (Thm 5.3)
+Symanzik Gaussian 3-4-5 breaking: Θ(a4) (Thm 5.1)
+
+10−2
+
+Lattice spacing a
+
+25
+20
+15
+10
+5
+0
+
+10−1
+
+2
+
+4
+
+6
+
+8
+
+10
+
+Rational Lorentz boost parameter u > 1 (γ = u 2+u 1 )
+
+12
+
+2
+
+Figure 3: Scaling dichotomy and fixed-a Wightman spectrum-condition obstruction. (a) Log-log
+scaling versus lattice spacing a: O(1) marginal quartic anisotropy persistence (gcub = 0.1,
+Theorem 6.1) versus Θ(a2 ) standard 3-4-5 Gaussian Ward breaking (Theorem 5.3) and Θ(a4 )
+Symanzik axial breaking (Theorem 5.1). (b) Boosted relativistic momentum squared p′ (u)2 =
+2
+u2 −1
+crossing the 4D lattice spectral ceiling 4d/a2 at fixed a = 0.8 (Theorem 6.3).
+2u m
+
+7
+
+Verification Architecture and 1:1 Theorem Cross-Reference
+Ledger
+
+All 66 headline theorems across Sections 2–6 are independently verified through two orthogonal,
+deterministic pipelines in the public MIT repository lluiseriksson/hypercubic-anisotropy-sym
+anzik-v2 (tag v1.0.0):
+1. Standalone Zero-Mathlib Lean 4.36.0 Formalization: Five modular libraries plus
+lean/AuditAxioms.lean, compiled with -DwarningAsError=true, zero sorry, zero admit,
+zero native_decide, and zero custom axioms. Every audited theorem depends strictly on
+subsets of the standard Lean axioms [propext,Classical.choice,Quot.sound] (with bd_p
+lus_so_generates_od using zero axioms and finite_volume_discrete_translation_order
+using only propext).
+2. AST-Audited Zero-Float Exact SymPy/Pytest Suite: src/verify_zero_float.py
+and tests/test_hypercubic_symanzik.py run under pytest-v-Werror (7/7 passing) after a
+Python AST audit confirming zero floating-point literals, zero float/evalf/N/nsimplify
+calls, and zero floating-point library imports. Highlights include explicit full-group Reynolds
+averaging over B2 (order 8), B3 (order 48), and B4 (order 384), exact SymPy trigonometric
+Taylor series of all three neighbor shells in d = 2, 3, 4, 5, brute-force enumeration of
+O(2, Z) and O(3, Z), and bit-exact rational matching of the 3-4-5 Gaussian Ward witness
+345600
+− 3597691537
+.
+
+References
+[1] Amnon Aharony. Critical behavior of anisotropic cubic systems. Physical Review B,
+8(9):4270–4273, 1973.
+[2] Tadeusz Balaban. Propagators and renormalization transformations for lattice gauge
+theories. I. Communications in Mathematical Physics, 95:17–40, 1984.
+[3] William Celmaster. Gauge theories on the body-centered hypercubic lattice. Physical
+Review D, 26(10):2955–2958, 1982.
+14
+
+Table 2: Complete 1:1 Cross-Reference Ledger mapping every manuscript theorem in Sections 2–6
+to its exact Lean 4.36.0 module (66 audited declarations in AuditAxioms.lean) and orthogonal
+zero-float SymPy/pytest suite.
+Thms
+
+Lean Module
+(Count)
+
+Audited Lean 4.36.0 Declarations
+(HypercubicSymanzik.*)
+
+SymPy /
+Pytest
+
+2.1–2.5
+
+HypercubicInvari
+antTheory (17)
+
+lagrange_identity_fin, cauchy_schwarz_fin, norm2Sq_bd_invariant,
+
+Suite 1 /
+
+invI4_bd_invariant, harmH4_bd_invariant,
+
+test_pillar1_bd_in
+
+quadratic_bd_invariant_is_isotropic,
+
+variant_theory
+
+quartic_bd_invariant_two_dimensional_span,
+quartic_bd_basis_linearly_independent, invI4_sharp_lower_bound,
+invI4_lower_bound_attained_diagonal, invI4_sharp_upper_bound,
+invI4_upper_bound_attained_axis, invI4_directional_ratio_spread,
+invI4_4d_sharp_bounds, invI6_sharp_bounds, harmH4_harmonic_and_extremals,
+so_rotation_annihilates_iso_not_H4
+
+3.1–3.4
+
+LatticeDispersio
+nAnisotropy (13)
+
+discrete_laplacian_plane_wave_eigenvalue,
+
+Suite 2 / test_pil
+
+lattice_laplacian_nonneg_and_ceiling, lattice_laplacian_bd_invariant,
+
+lar2_lattice_dispe
+
+lattice_laplacian_taylor_bracket, disp4_sharp_directional_envelope,
+
+rsion_anisotropy
+
+disp4_exact_anisotropy_spread, disp4_anisotropy_dimensions_2_3_4,
+nonlinear_dispersion_strict_anisotropy_4d,
+symmetric_difference_plane_wave_and_a2_over_6,
+discrete_rotational_generator_antisymmetry,
+disp4_rotational_variation_exact, disp4_rotational_variation_sharp_bound,
+taylor_alternating_unconditional_brackets
+
+4.1–4.4
+
+SymanzikIsotropi
+cStencil (14)
+
+shell2_plane_wave_eigenvalue, shellDiag_plane_wave_eigenvalue,
+
+Suite 3 / test_pil
+
+shellDiag_degree2_degree4_degree6_identities,
+
+lar3_symanzik_isot
+
+d4_face_diagonal_pure_isotropy,
+
+ropic_stencils
+
+mehrstellen_isotropic_stencil_cancellation,
+mehrstellen_explicit_d2_d3_d4_weights,
+mehrstellen_d5_positivity_obstruction,
+mehrstellen_4d_o4_axis_diagonal_coincidence_and_face_splitting,
+symanzik_axial_stencil_full_o2_cancellation,
+symanzik_axial_momentum_positivity, symanzik_axial_o4_directional_spread,
+one_parameter_isotropic_family_classification,
+isotropic_family_nonneg_weights_characterization,
+symanzik_axial_non_truncated_o4_bracket
+
+5.1–5.3
+
+FiniteLatticeGau
+ssianWard (11)
+
+gaussian_propagator_ward_identity, disp4_nonneg_on_brillouin_zone,
+
+Suite 5 / test_pil
+
+gaussian_propagator_o_a2_ward_bound,
+
+lar5_gaussian_ward
+
+symanzik_gaussian_propagator_o2_ward_vanishes,
+
+_and_cayley_so2
+
+cayley_rational_so2_orthogonal_and_det, cayley_so2_group_law,
+cayley_so2_invI4_exact_defect,
+lie_algebra_iff_cayley_so2_invariance_quartic, bd_plus_so_generates_od,
+gaussian_ward_exact_3_4_5_finite_rotation_breaking,
+rat_nonvacuity_instantiation_witness
+
+6.1–6.3
+
+RotationalWardAn
+dSymmetryObstruc
+tions (11)
+
+anisotropic_quartic_coupling_persistence,
+
+Suite 4 / test_pil
+
+anisotropic_quartic_4d_and_scale_invariance,
+
+lar4_obstructions_
+
+anisotropic_quadratic_stiffness_persistence,
+
+and_rigidity
+
+integer_orthogonal_matrix_is_signed_permutation,
+pythagorean_rotation_breaks_integer_lattice,
+brillouin_zone_periodicity_obstruction,
+lorentz_boost_exceeds_lattice_spectral_ceiling,
+finite_volume_discrete_translation_order,
+finite_dimensional_diagonal_operator_bounded,
+dyadic_eta2_log_vanishing_certificate,
+wightman_os_finite_lattice_vs_continuum_separation
+
+15
+
+[4] James Glimm and Arthur Jaffe. Quantum Physics: A Functional Integral Point of View.
+Springer-Verlag, New York, 2nd edition, 1987.
+[5] James E. Humphreys. Reflection Groups and Coxeter Groups. Cambridge University Press,
+Cambridge, 1990.
+[6] Arthur Jaffe and Edward Witten. Quantum Yang–Mills theory. In James Carlson, Arthur
+Jaffe, and Andrew Wiles, editors, The Millennium Prize Problems, pages 129–152. Clay
+Mathematics Institute / American Mathematical Society, 2006.
+[7] Martin Lüscher and Peter Weisz. On-shell improved lattice gauge theories. Communications
+in Mathematical Physics, 97:59–77, 1985.
+[8] István Montvay and Gernot Münster. Quantum Fields on a Lattice. Cambridge University
+Press, Cambridge, 1994.
+[9] Konrad Osterwalder and Robert Schrader. Axioms for Euclidean Green’s functions. Communications in Mathematical Physics, 31:83–112, 1973.
+[10] Konrad Osterwalder and Robert Schrader. Axioms for Euclidean Green’s functions II.
+Communications in Mathematical Physics, 42:281–305, 1975.
+[11] Konrad Osterwalder and Erhard Seiler. Gauge field theories on a lattice. Annals of Physics,
+110(2):440–471, 1978.
+[12] Michael Patra and Mikko Karttunen. Stencils with isotropic discretization error for differential operators. Numerical Methods for Partial Differential Equations, 22(4):936–953,
+2006.
+[13] Raymond F. Streater and Arthur S. Wightman. PCT, Spin and Statistics, and All That.
+W. A. Benjamin, New York, 1964.
+[14] Kurt Symanzik. Continuum limit and improved action in lattice theories. (I). Principles
+and φ4 theory. Nuclear Physics B, 226(1):187–204, 1983.
+[15] Kurt Symanzik. Continuum limit and improved action in lattice theories. (II). O(N )
+non-linear sigma model in perturbation theory. Nuclear Physics B, 226(1):205–227, 1983.
+[16] Kenneth G. Wilson. Confinement of quarks. Physical Review D, 10(8):2445–2459, 1974.
+
+16
+
+

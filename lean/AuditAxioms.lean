@@ -1,0 +1,85 @@
+/-
+  AuditAxioms.lean
+  Complete axiom audit of all 66 headline theorems across all 5 modules of
+  ARR-2026-2A2CRNRPDC9WCRDQ v2 (Hypercubic Invariant Theory, Lattice Dispersion Anisotropy,
+  Symanzik Isotropic Stencil Cancellation, and Finite-Lattice Rotational/Wightman Obstructions).
+  Every audited theorem must depend ONLY on standard Lean axioms
+  [propext, Classical.choice, Quot.sound] (0 sorryAx, 0 ofReduceBool, 0 trustCompiler).
+-/
+import FiniteLatticeGaussianWard
+
+-- Pillar 1: HypercubicInvariantTheory (17 headline theorems)
+#print axioms HypercubicSymanzik.lagrange_identity_fin
+#print axioms HypercubicSymanzik.cauchy_schwarz_fin
+#print axioms HypercubicSymanzik.norm2Sq_bd_invariant
+#print axioms HypercubicSymanzik.invI4_bd_invariant
+#print axioms HypercubicSymanzik.harmH4_bd_invariant
+#print axioms HypercubicSymanzik.quadratic_bd_invariant_is_isotropic
+#print axioms HypercubicSymanzik.quartic_bd_invariant_two_dimensional_span
+#print axioms HypercubicSymanzik.quartic_bd_basis_linearly_independent
+#print axioms HypercubicSymanzik.invI4_sharp_lower_bound
+#print axioms HypercubicSymanzik.invI4_lower_bound_attained_diagonal
+#print axioms HypercubicSymanzik.invI4_sharp_upper_bound
+#print axioms HypercubicSymanzik.invI4_upper_bound_attained_axis
+#print axioms HypercubicSymanzik.invI4_directional_ratio_spread
+#print axioms HypercubicSymanzik.invI4_4d_sharp_bounds
+#print axioms HypercubicSymanzik.invI6_sharp_bounds
+#print axioms HypercubicSymanzik.harmH4_harmonic_and_extremals
+#print axioms HypercubicSymanzik.so_rotation_annihilates_iso_not_H4
+
+-- Pillar 2A: LatticeDispersionAnisotropy (13 headline theorems)
+#print axioms HypercubicSymanzik.discrete_laplacian_plane_wave_eigenvalue
+#print axioms HypercubicSymanzik.lattice_laplacian_nonneg_and_ceiling
+#print axioms HypercubicSymanzik.lattice_laplacian_bd_invariant
+#print axioms HypercubicSymanzik.lattice_laplacian_taylor_bracket
+#print axioms HypercubicSymanzik.disp4_sharp_directional_envelope
+#print axioms HypercubicSymanzik.disp4_exact_anisotropy_spread
+#print axioms HypercubicSymanzik.disp4_anisotropy_dimensions_2_3_4
+#print axioms HypercubicSymanzik.nonlinear_dispersion_strict_anisotropy_4d
+#print axioms HypercubicSymanzik.symmetric_difference_plane_wave_and_a2_over_6
+#print axioms HypercubicSymanzik.discrete_rotational_generator_antisymmetry
+#print axioms HypercubicSymanzik.disp4_rotational_variation_exact
+#print axioms HypercubicSymanzik.disp4_rotational_variation_sharp_bound
+#print axioms HypercubicSymanzik.taylor_alternating_unconditional_brackets
+
+-- Pillar 2B: SymanzikIsotropicStencil (14 headline theorems)
+#print axioms HypercubicSymanzik.shell2_plane_wave_eigenvalue
+#print axioms HypercubicSymanzik.shellDiag_plane_wave_eigenvalue
+#print axioms HypercubicSymanzik.shellDiag_degree2_degree4_degree6_identities
+#print axioms HypercubicSymanzik.d4_face_diagonal_pure_isotropy
+#print axioms HypercubicSymanzik.mehrstellen_isotropic_stencil_cancellation
+#print axioms HypercubicSymanzik.mehrstellen_explicit_d2_d3_d4_weights
+#print axioms HypercubicSymanzik.mehrstellen_d5_positivity_obstruction
+#print axioms HypercubicSymanzik.mehrstellen_4d_o4_axis_diagonal_coincidence_and_face_splitting
+#print axioms HypercubicSymanzik.symanzik_axial_stencil_full_o2_cancellation
+#print axioms HypercubicSymanzik.symanzik_axial_momentum_positivity
+#print axioms HypercubicSymanzik.symanzik_axial_o4_directional_spread
+#print axioms HypercubicSymanzik.one_parameter_isotropic_family_classification
+#print axioms HypercubicSymanzik.isotropic_family_nonneg_weights_characterization
+#print axioms HypercubicSymanzik.symanzik_axial_non_truncated_o4_bracket
+
+-- Pillar 3: RotationalWardAndSymmetryObstructions (11 headline theorems)
+#print axioms HypercubicSymanzik.anisotropic_quartic_coupling_persistence
+#print axioms HypercubicSymanzik.anisotropic_quartic_4d_and_scale_invariance
+#print axioms HypercubicSymanzik.anisotropic_quadratic_stiffness_persistence
+#print axioms HypercubicSymanzik.integer_orthogonal_matrix_is_signed_permutation
+#print axioms HypercubicSymanzik.pythagorean_rotation_breaks_integer_lattice
+#print axioms HypercubicSymanzik.brillouin_zone_periodicity_obstruction
+#print axioms HypercubicSymanzik.lorentz_boost_exceeds_lattice_spectral_ceiling
+#print axioms HypercubicSymanzik.finite_volume_discrete_translation_order
+#print axioms HypercubicSymanzik.finite_dimensional_diagonal_operator_bounded
+#print axioms HypercubicSymanzik.dyadic_eta2_log_vanishing_certificate
+#print axioms HypercubicSymanzik.wightman_os_finite_lattice_vs_continuum_separation
+
+-- Pillar 4: FiniteLatticeGaussianWard (11 headline theorems)
+#print axioms HypercubicSymanzik.gaussian_propagator_ward_identity
+#print axioms HypercubicSymanzik.disp4_nonneg_on_brillouin_zone
+#print axioms HypercubicSymanzik.gaussian_propagator_o_a2_ward_bound
+#print axioms HypercubicSymanzik.symanzik_gaussian_propagator_o2_ward_vanishes
+#print axioms HypercubicSymanzik.cayley_rational_so2_orthogonal_and_det
+#print axioms HypercubicSymanzik.cayley_so2_group_law
+#print axioms HypercubicSymanzik.cayley_so2_invI4_exact_defect
+#print axioms HypercubicSymanzik.lie_algebra_iff_cayley_so2_invariance_quartic
+#print axioms HypercubicSymanzik.bd_plus_so_generates_od
+#print axioms HypercubicSymanzik.gaussian_ward_exact_3_4_5_finite_rotation_breaking
+#print axioms HypercubicSymanzik.rat_nonvacuity_instantiation_witness

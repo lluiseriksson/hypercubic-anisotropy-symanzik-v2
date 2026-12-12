@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use this manuscript, Lean 4 formalization, or zero-float verification suite, please cite it as below."
+title: "Hypercubic Invariant Theory, Lattice Dispersion Anisotropy, Symanzik Isotropic Stencil Cancellation, and Finite-Lattice Rotational/Wightman Obstructions"
+authors:
+  - family-names: "Eriksson"
+    given-names: "Lluis"
+    affiliation: "Independent Researcher, Östersund, Sweden"
+    email: "editor@airr.science"
+version: "2.0.0"
+date-released: "2026-12-12"
+license: "MIT"
+url: "https://airr.science/papers/ARR-2026-2A2CRNRPDC9WCRDQ/"
+repository-code: "https://github.com/lluiseriksson/hypercubic-anisotropy-symanzik-v2"
+identifiers:
+  - type: other
+    value: "ARR-2026-2A2CRNRPDC9WCRDQ"

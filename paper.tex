@@ -1,0 +1,513 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[a4paper,left=1.05in,right=0.95in,top=0.95in,bottom=0.95in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,tabularx,array,longtable}
+\usepackage{graphicx}
+\usepackage[normalem]{ulem}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=teal!70!black,urlcolor=blue!60!black]{hyperref}
+
+\newcommand{\leanid}[1]{{\small\nolinkurl{#1}}}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{counterexample}[theorem]{Counterexample}
+
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\calL}{\mathcal{L}}
+\newcommand{\norm}[1]{\|#1\|_2}
+\newcommand{\DeltaHat}{\widehat{\Delta}}
+
+\title{\textbf{Hypercubic Invariant Theory, Lattice Dispersion Anisotropy, Symanzik Isotropic Stencil Cancellation, and Finite-Lattice Rotational/Wightman Obstructions}}
+
+\author{Lluis Eriksson\\
+Independent Researcher, \"Ostersund, Sweden\\
+\texttt{editor@airr.science}}
+
+\date{December 12, 2026 \\ \small Version 2 --- Record \texttt{ARR-2026-2A2CRNRPDC9WCRDQ}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a complete, self-contained, and formally verified Version~2 reconstruction of Record \texttt{ARR-2026-2A2CRNRPDC9WCRDQ}, isolating and proving from first principles the genuine finite-lattice mathematical core underlying rotational symmetry breaking, Symanzik isotropic improvement, and Osterwalder--Schrader/Wightman obstructions on hypercubic lattices, while explicitly retracting all unproved four-dimensional continuum Yang--Mills, unconditional full $\mathrm{SO}(4)$ restoration, and continuum Wightman-axiom assertions from Version~1. Over an arbitrary linearly ordered field $K$ (instantiated concretely by $\Q$ and $\R$), we establish five formally mechanized pillars:
+\begin{enumerate}
+\item \emph{Exact Hypercubic ($B_d$) Invariant Theory:} using multi-variable sign-flip polarization and a 6-step $S_4$ sorting network, we prove that every $B_d$-invariant quadratic form on $K^d$ is automatically $\mathrm{SO}(d)$-isotropic ($Q(p) = c\norm{p}^2$), whereas the $B_d$-invariant quartic space is strictly two-dimensional for every $d \ge 2$, spanned by $\{\norm{p}^4, I_4(p)\}$ with $I_4(p) := \sum_{\mu=1}^d p_\mu^4$. We prove the sharp extremal bounds $\frac{1}{d}\norm{p}^4 \le I_4(p) \le \norm{p}^4$ (attained identically on the body diagonal $(1,\dots,1)$, giving $1/4$ in 4D, and on coordinate axes, giving $1$; spread $(d-1)/d$), sharp sextic bounds $\frac{1}{d^2}\norm{p}^6 \le I_6(p) \le \norm{p}^6$, exact harmonicity $\Delta_p H_4(p) = 0$ of $H_4(p) := I_4(p) - \frac{3}{d+2}\norm{p}^4$ ($+1/2$ on axes and $-1/4$ on diagonals in 4D), and exact $\mathrm{SO}(d)$ Lie-algebra annihilation of $O(d)$ invariants versus non-annihilation $L_{\mu\nu} H_4(p) = 4 p_\mu p_\nu (p_\nu^2 - p_\mu^2) \not\equiv 0$.
+\item \emph{Exact Lattice Dispersion Anisotropy:} we prove the real-space-to-momentum-space eigenfunction identity, spectral ceiling $0 \le \DeltaHat_a(p) \le 4d/a^2$, and exact two-sided Taylor brackets for the $2d$-point hypercubic Laplacian, yielding exact $O(a^2)$ directional phase-velocity anisotropy $\frac{d-1}{12d} a^2 \norm{p}^2$ ($\frac{1}{24}$ in 2D, $\frac{1}{18}$ in 3D, $\frac{1}{16}$ in 4D), certified non-truncated strict 4D anisotropy separation for all $0 < a^2\rho < 45/2$, the exact $a^2/6$ symmetric-difference constant, and the pure-algebraic bound $|L_{\mu\nu}\DeltaHat_a^{(4)}(p)| \le \frac{a^2}{12}\norm{p}^4$.
+\item \emph{Symanzik $O(a^2)$-Improved Isotropic Stencils:} we classify the complete one-parameter affine family of normalized $O(a^2)$-isotropic three-shell Laplacians ($w_1 = \frac{4-d(1-t)}{3}$, $c_2 = -\frac{t}{12}$, $w_{\mathrm{diag}} = \frac{1-t}{6}$), establishing pure 4D $D_4$ (24-cell) fourth-order isotropy ($w_1=0, w_{\mathrm{diag}}=1/6$), exact $d$-independent $O(a^4)$ Mehrstellen residuals with 4D axis/body-diagonal coincidence versus 2-face-diagonal splitting ($\frac{a^4}{720}\norm{p}^6$), full $O(a^2)$ Symanzik axial cancellation ($c_1=4/3, c_2=-1/12$) with strict Brillouin-zone momentum positivity $\DeltaHat^{\mathrm{Sym,ax}}_a(p) \ge \DeltaHat^{(1)}_a(p) \ge 0$, and exact spatial-weight nonnegativity characterization ($t \le 0$ and $d(1-t) \le 4$: unique $t=0$ in 4D, empty for $d \ge 5$).
+\item \emph{Finite-Lattice Gaussian Ward Identity and Cayley $\mathrm{SO}(2,K)$:} we prove the exact Gaussian propagator Ward identity $|L_{\mu\nu} G_a(p)| \le \frac{a^2}{12 m^4}\norm{p}^4$, exact $O(a^2)$ Ward cancellation for Symanzik/Mehrstellen propagators, exact rational Cayley $\mathrm{SO}(2,K)$ group law and $I_4$ finite-rotation defect ($337/625$ at $t=1/2$), algebraic Lie-algebra-to-group equivalence for $B_2$-quartics, and $B_d + \mathrm{SO}(d) \implies O(d)$ generation.
+\item \emph{Sharp Finite-Lattice vs.\ Continuum Obstructions:} we construct explicit counterexamples proving $O(1)$ marginal quartic anisotropy persistence (refuting ``$B_d + O(a^2)$ kinetic isotropy $\implies \mathrm{SO}(d)$''), integer orthogonal rigidity $O(d,\Z) = B_d$ with a Pythagorean $(3/5, 4/5)$ witness, Brillouin-zone periodicity, rational Lorentz-boost overflow strictly above $4d/a^2$ at any fixed $a > 0$, finite-volume cyclic translation order $T^L = I$, and finite-dimensional operator boundedness.
+\end{enumerate}
+All 66 headline theorems are formally proved in standalone zero-Mathlib Lean~4.36.0 (\leanid{-DwarningAsError=true}, 0~\texttt{sorry}, standard axioms only), mirrored 1:1 by an AST-audited zero-float SymPy/pytest suite (5/5 suites, 7/7 \leanid{pytest -W error}) in the public MIT repository \leanid{lluiseriksson/hypercubic-anisotropy-symanzik-v2} (tag~\texttt{v1.0.0}).
+\end{abstract}
+
+\tableofcontents
+\newpage
+
+\section{Introduction, Retraction Ledger, and Formalization Boundary}
+\label{sec:intro}
+
+Lattice regularization of Euclidean quantum field theories replaces continuous Euclidean space $\R^d$ by a discrete hypercubic lattice $a\Z^d$ with spacing $a > 0$ \cite{Wilson1974,OsterwalderSeiler1978,MontvayMunster1994}. While $a\Z^d$ preserves the discrete hyperoctahedral symmetry group $B_d = (\Z/2\Z)^d \rtimes S_d$ of order $2^d d!$ \cite{Humphreys1990}, continuous $\mathrm{SO}(d)$ rotational symmetry and relativistic Poincar\'e covariance are broken explicitly at every fixed $a > 0$. In the Symanzik effective field theory framework \cite{Symanzik1983I,Symanzik1983II,LuscherWeisz1985}, understanding how discrete lattice symmetry constrains low-order operators, how higher-neighbor stencils cancel leading $O(a^2)$ lattice dispersion anisotropy \cite{Celmaster1982,PatraKarttunen2006}, and why finite-lattice symmetry alone cannot guarantee continuum $\mathrm{SO}(4)$ restoration or the Osterwalder--Schrader/Wightman axioms \cite{OsterwalderSchrader1973,OsterwalderSchrader1975,StreaterWightman1964,GlimmJaffe1987,JaffeWitten2006} is central to rigorous constructive field theory.
+
+The archived Version~1 of Record \texttt{ARR-2026-2A2CRNRPDC9WCRDQ} sought to assemble a rotational Ward identity establishing Euclidean $O(4)$ covariance (axiom OS1) and a full Poincar\'e-covariant Wightman quantum field theory with positive mass gap for four-dimensional $\mathrm{SU}(N)$ Yang--Mills theory by combining native finite-lattice algebraic mechanisms with external companion inputs. As subsequently identified in programme-wide audits, Version~1's original framing asserted unconditional continuum and Wightman conclusions while depending on unformalized non-perturbative renormalization-group, clustering, slow-field expansion, and operator-insertion hypotheses.
+
+\subsection{Explicit Retraction and Scope Correction of Version~1}
+\label{sec:retraction}
+
+This Version~2 is a complete, self-contained mathematical reconstruction. We state explicitly what is \textbf{retracted} and what is \textbf{proved and formally verified}:
+\begin{itemize}
+\item \textbf{Zero Continuum Yang--Mills, $\mathrm{SO}(4)$ Restoration, or Wightman Claims:} No four-dimensional continuum $\mathrm{SU}(N)$ Yang--Mills existence theorem, no non-perturbative continuum limit $a \to 0$, no unconditional or dynamical restoration of continuum $\mathrm{SO}(4)$ / $O(4)$ covariance (axiom OS1) for interacting non-abelian gauge theories, no Osterwalder--Schrader reconstruction of a continuum Wightman theory, and no mass-gap claim is proved or asserted in this paper. All such continuum claims from Version~1 are \textbf{explicitly retracted}.
+\item \textbf{Retraction of External Conditional Imports:} All Version~1 imports of exponential clustering, mass-gap bounds, multi-scale Balaban renormalization-group anisotropy decay ($|c^{(k)}_{6,\mathrm{aniso}}| \le C a_k^2$), slow-field operator expansions of the non-abelian Wilson action, and insertion integrability remain \emph{unproved open hypotheses} (Table~\ref{tab:scope_boundary}).
+\item \textbf{Complete Mechanization and Elevation of All Genuine Finite-Lattice Mechanisms:} Every genuine algebraic, spectral, and discrete-symmetry mechanism native to Version~1---together with a complete first-principles theory of $B_d$-invariants, Symanzik isotropic stencils, and sharp finite-lattice counterexamples---is proved from scratch over an arbitrary linearly ordered field $K$ in zero-Mathlib Lean~4.36.0 and corroborated 1:1 by AST-audited zero-float SymPy/pytest verification:
+  \begin{enumerate}
+  \item \emph{Exact $B_d$ invariant theory (Theorems~\ref{thm:lagrange}--\ref{thm:harm_h4}):} strict 1D quadratic isotropy, strict 2D quartic span $\{\norm{p}^4, I_4(p)\}$, sharp extremal bounds $\frac{1}{d} \le I_4/\norm{p}^4 \le 1$, harmonicity $\Delta_p H_4 = 0$, and exact $\mathrm{SO}(d)$ Lie-algebra non-annihilation $L_{\mu\nu} H_4 \not\equiv 0$ (mechanizing Version~1's $\lambda_{\mu\nu} \neq 0$ quartic mechanism).
+  \item \emph{Lattice dispersion anisotropy and symmetric-difference errors (Theorems~\ref{thm:lapl_pw}--\ref{thm:symdiff}):} real-space-to-momentum-space eigenfunction identity, exact $O(a^2)$ directional phase-velocity anisotropy $\frac{d-1}{12d}a^2\norm{p}^2$ ($\frac{1}{16}$ in 4D), certified non-truncated 4D strict separation across the Brillouin zone, and Version~1's exact $a^2/6$ symmetric-difference constant and discrete rotational antisymmetry.
+  \item \emph{Symanzik $O(a^2)$-improved isotropic stencils (Theorems~\ref{thm:shelldiag}--\ref{thm:oneparam}):} complete 1-parameter classification of all 3-shell $O(a^2)$-isotropic Laplacians, pure 4D $D_4$ 24-cell isotropy, critical dimension $d=4$ spatial-weight nonnegativity characterization, 4D $O(a^4)$ face-splitting, and strict Brillouin-zone positivity of the Symanzik axial stencil.
+  \item \emph{Finite-lattice Gaussian Ward identity and Cayley $\mathrm{SO}(2,K)$ equivalence (Theorems~\ref{thm:gauss_ward}--\ref{thm:rat_witness}):} exact Gaussian propagator Ward identity $|L_{\mu\nu} G_a| \le \frac{a^2}{12m^4}\norm{p}^4$, exact $O(a^2)$ cancellation under Symanzik improvement, rational Cayley $\mathrm{SO}(2,K)$ Lie-algebra-to-group equivalence (mechanizing Version~1's Lemma~4.4), and $B_d + \mathrm{SO}(d) \implies O(d)$ generation (Version~1's Corollary~4.3).
+  \item \emph{Sharp finite-lattice vs.\ continuum OS/Wightman obstructions (Theorems~\ref{thm:quartic_persist}--\ref{thm:wightman_obstructions}):} explicit $O(1)$ marginal quartic anisotropy persistence, integer orthogonal rigidity $O(d,\Z) = B_d$, Brillouin-zone periodicity, rational Lorentz-boost spectral-ceiling overflow above $4d/a^2$, finite-volume cyclic order $T^L = I$, finite-dimensional operator boundedness, and the arithmetic half $n/4^n \le 1/2^n$ of Version~1's $\eta^2|\log\eta|$ decay.
+  \end{enumerate}
+\end{itemize}
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{Retraction and Scope/Formalization Boundary Ledger for \texttt{ARR-2026-2A2CRNRPDC9WCRDQ} Version~2. Every proved finite-lattice theorem maps 1:1 to a zero-Mathlib Lean~4.36.0 declaration and an AST-audited zero-float SymPy/pytest check; all continuum Yang--Mills and Wightman claims from Version~1 are explicitly retracted.}
+\label{tab:scope_boundary}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{2.9cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{3.9cm} >{\raggedright\arraybackslash}p{2.1cm}}
+\toprule
+\textbf{Domain / Claim} & \textbf{Exact Mathematical Status in Version~2} & \textbf{Lean~4.36.0 / SymPy Artifact} & \textbf{Epistemic Tier} \\
+\midrule
+4D continuum $\mathrm{SU}(N)$ Yang--Mills existence, OS1 restoration, Wightman axioms, mass gap & \textbf{RETRACTED.} Not proved or asserted in Version~2. Non-perturbative continuum limit $a\to 0$ and RG irrelevance of Wilson anisotropy remain open problems \cite{JaffeWitten2006,Balaban1985}. & Explicitly fenced in Sec.~\ref{sec:retraction} and Sec.~\ref{sec:obstructions} & Retracted / Open \\
+\addlinespace[3pt]
+$B_d$ invariant theory: deg-2 isotropy, 2D quartic span, sharp $1/d \le I_4/\norm{p}^4 \le 1$, $\Delta H_4=0$, $L_{\mu\nu}H_4 \neq 0$ & \textbf{PROVED} unconditionally over any linearly ordered field $K$ and all $d \ge 2$ (specializing to $d=2,3,4$). & {\scriptsize\nolinkurl{HypercubicInvariantTheory}} (17 thms) + SymPy Suite~1 ($|B_4|=384$) & Machine-verified (Lean 4 + SymPy) \\
+\addlinespace[3pt]
+Standard $2d$-point Laplacian dispersion, $O(a^2)$ anisotropy $\frac{d-1}{12d}$, non-truncated 4D gap, $a^2/6$ symmetric difference & \textbf{PROVED} unconditionally over $K$ (with abstract \leanid{AnglePair}/\leanid{CosineBracket} and unconditional Taylor polynomial hierarchy). & {\scriptsize\nolinkurl{LatticeDispersionAnisotropy}} (13 thms) + SymPy Suite~2 & Machine-verified (Lean 4 + SymPy) \\
+\addlinespace[3pt]
+Symanzik $O(a^2)$-isotropic stencils (Mehrstellen, 4D $D_4$, axial dist.-2), 1-parameter family, nonnegativity iff $t\le 0 \wedge d(1-t)\le 4$ & \textbf{PROVED} unconditionally over $K$ for all $d \ge 2$, including 4D $O(a^4)$ face-splitting ($1/720$) and strict BZ momentum positivity. & {\scriptsize\nolinkurl{SymanzikIsotropicStencil}} (14 thms) + SymPy Suite~3 & Machine-verified (Lean 4 + SymPy) \\
+\addlinespace[3pt]
+Gaussian propagator Ward identity, Symanzik $O(a^2)$ Ward cancellation, Cayley $\mathrm{SO}(2,K)$ equivalence, $B_d+\mathrm{SO}(d)\Rightarrow O(d)$ & \textbf{PROVED} unconditionally over $K$, with concrete $\Q$ non-vacuity instantiation at $t=1/2$, $a=1/10$, $m=1$. & {\scriptsize\nolinkurl{FiniteLatticeGaussianWard}} (11 thms) + SymPy Suite~5 & Machine-verified (Lean 4 + SymPy) \\
+\addlinespace[3pt]
+Sharp obstructions: marginal quartic persistence, $O(d,\Z)=B_d$, BZ periodicity, Lorentz overflow $> 4d/a^2$, $T^L=I$, finite-dim boundedness & \textbf{PROVED} unconditionally via explicit witnesses over $K$, $\Z$, and $\Q$, plus dyadic $n/4^n \le 1/2^n$ arithmetic core (prefactor fenced). & {\scriptsize\nolinkurl{RotationalWardAndSymmetryObstructions}} (11 thms) + SymPy Suite~4 & Machine-verified (Lean 4 + SymPy) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Hypercubic (\texorpdfstring{$B_d$}{B\_d}) Invariant Theory and Sharp Quartic Anisotropy}
+\label{sec:bd_invariants}
+
+Throughout this manuscript, $K$ denotes an arbitrary linearly ordered field (formalized by the standalone class \leanid{OrderedField K} built directly on Lean~4.36.0 \texttt{Init}'s \leanid{Lean.Grind.Field} and \leanid{OrderedRing}, inhabited concretely by $\Q$ and modeling $\R$). For $p \in K^d$ (represented as $\mathrm{Fin}\,d \to K$), we define the Euclidean norm powers and hypercubic power-sum invariants
+\begin{equation}
+\norm{p}^2 := \sum_{\mu=1}^d p_\mu^2, \qquad
+I_4(p) := \sum_{\mu=1}^d p_\mu^4, \qquad
+I_6(p) := \sum_{\mu=1}^d p_\mu^6, \qquad
+H_4(p) := I_4(p) - \frac{3}{d+2}\norm{p}^4.
+\end{equation}
+The hyperoctahedral group $B_d = (\Z/2\Z)^d \rtimes S_d$ of order $2^d d!$ is generated by coordinate sign flips $(\sigma_i p)_\mu := (-1)^{\delta_{\mu i}} p_\mu$ and coordinate transpositions $(\tau_{ij} p)_\mu := p_{\mathrm{swap}_{ij}(\mu)}$. A function $f : K^d \to K$ is \emph{$B_d$-invariant} if $f(\sigma_i p) = f(p)$ and $f(\tau_{ij} p) = f(p)$ for all $i,j \in \{1,\dots,d\}$ and $p \in K^d$. The invariants $\norm{p}^2$, $I_4(p)$, $I_6(p)$, and $H_4(p)$ are immediately $B_d$-invariant (\leanid{norm2Sq_bd_invariant}, \leanid{invI4_bd_invariant}, \leanid{harmH4_bd_invariant}).
+
+\begin{theorem}[Lagrange Identity and Cauchy--Schwarz over $K^d$]
+\label{thm:lagrange}
+For every $d \ge 0$ and $a, b \in K^d$,
+\begin{equation}
+\sum_{\mu,\nu=1}^d (a_\mu b_\nu - a_\nu b_\mu)^2 = 2\left[\left(\sum_{\mu=1}^d a_\mu^2\right)\left(\sum_{\nu=1}^d b_\nu^2\right) - \left(\sum_{\mu=1}^d a_\mu b_\mu\right)^2\right],
+\end{equation}
+and consequently $\left(\sum_{\mu=1}^d a_\mu b_\mu\right)^2 \le \left(\sum_{\mu=1}^d a_\mu^2\right)\left(\sum_{\nu=1}^d b_\nu^2\right)$.
+\hfill\leanid{[lagrange_identity_fin, cauchy_schwarz_fin]}
+\end{theorem}
+
+\begin{theorem}[Quadratic $B_d$-Invariance Forces $\mathrm{SO}(d)$ Isotropy]
+\label{thm:quad_iso}
+Let $d \ge 1$ and let $Q(p) = \sum_{i,j=1}^d A_{ij} p_i p_j$ be a quadratic form with symmetric matrix $A_{ij} = A_{ji}$ over $K$. If $Q$ is $B_d$-invariant, then $A_{ij} = 0$ for all $i \neq j$ and $A_{ii} = A_{11}$ for all $i$; hence
+\begin{equation}
+Q(p) = A_{11}\norm{p}^2 \qquad \forall p \in K^d.
+\end{equation}
+\hfill\leanid{[quadratic_bd_invariant_is_isotropic]}
+\end{theorem}
+
+\begin{proof}
+For $i \neq j$, evaluating $Q(e_i + e_j) = Q(\sigma_j(e_i + e_j)) = Q(e_i - e_j)$ yields $A_{ii} + 2A_{ij} + A_{jj} = A_{ii} - 2A_{ij} + A_{jj}$, whence $4A_{ij} = 0$ and $A_{ij} = 0$ (since $\operatorname{char} K = 0$). Applying $\tau_{i1}$ to $e_1$ gives $A_{ii} = Q(e_i) = Q(e_1) = A_{11}$.
+\end{proof}
+
+\begin{theorem}[Strict Two-Dimensionality of Quartic $B_d$-Invariants]
+\label{thm:quartic_2d}
+Let $d \ge 2$ and let $P(p) = \sum_{a,b,c,e=1}^d T_{abce} p_a p_b p_c p_e$ be a homogeneous quartic form with totally symmetric 4-tensor $T$ ($S_4$-invariant in its indices).
+\begin{enumerate}
+\item If $P$ is $B_d$-invariant, then for any distinct indices $i_0 \neq j_0$, setting $c_4 := T_{i_0 i_0 i_0 i_0}$ and $c_{22} := T_{i_0 i_0 j_0 j_0}$, every component with an odd index multiplicity vanishes ($T_{iiij} = T_{iijk} = T_{ijkl} = 0$), and identically for all $p \in K^d$,
+\begin{equation}
+P(p) = (c_4 - 3 c_{22}) I_4(p) + 3 c_{22} \norm{p}^4.
+\end{equation}
+\item For every $d \ge 2$, the pair $\{\norm{p}^4, I_4(p)\}$ is linearly independent: $\alpha \norm{p}^4 + \beta I_4(p) = 0$ for all $p \in K^d$ implies $\alpha = \beta = 0$. Hence $\dim_K \mathrm{Poly}_4(K^d)^{B_d} = 2$.
+\end{enumerate}
+\hfill\leanid{[quartic_bd_invariant_two_dimensional_span, quartic_bd_basis_linearly_independent]}
+\end{theorem}
+
+\begin{proof}[Proof sketch (fully mechanized)]
+Single sign-flip polarization $P(p) - P(\sigma_j p) = 0$ annihilates all monomials of odd degree in $p_j$. Evaluating at $p = x e_i + e_j$ ($x=1,2$) gives $4(x^3 T_{iiij} + x T_{ijjj}) = 0$, forcing $T_{iiij} = 0$. Double sign-flip polarization in $(j,k)$ at $p = e_i + e_j + e_k$ collapses via $S_4$ symmetry (mechanized through a 6-step adjacent-swap bubble-sort network \leanid{sort4} proving \leanid{isSym4_eq_of_count}) to $12 T_{iijk} = 0$, while triple polarization in $(j,k,l)$ at $p = e_i + e_j + e_k + e_l$ collapses to $24 T_{ijkl} = 0$. Coordinate transpositions then equate all $T_{aaaa} = c_4$ and all $T_{aabb} = c_{22}$ ($a \neq b$). Summing the three pair partitions $(a=b,c=e)$, $(a=c,b=e)$, $(a=e,b=c)$ over $K^d$ yields $P(p) = (c_4 - 3c_{22}) I_4(p) + 3c_{22}\norm{p}^4$. Linear independence follows by evaluating at $e_1$ ($\alpha+\beta=0$) and $e_1 + e_2$ ($4\alpha+2\beta=0$).
+\end{proof}
+
+\begin{theorem}[Sharp Quartic and Sextic Extremal Bounds]
+\label{thm:sharp_bounds}
+For every $d \ge 1$ and $p \in K^d$:
+\begin{enumerate}
+\item \emph{Exact sum-of-squares lower bound:} $2(d\,I_4(p) - \norm{p}^4) = \sum_{\mu,\nu=1}^d (p_\mu^2 - p_\nu^2)^2 \ge 0$, so
+\begin{equation}
+\frac{1}{d}\norm{p}^4 \le I_4(p) \le \norm{p}^4,
+\end{equation}
+where the upper bound follows from $\norm{p}^4 - I_4(p) = \sum_{\mu \neq \nu} p_\mu^2 p_\nu^2 \ge 0$.
+\item \emph{Sharp attainment and directional spread:} The lower bound $1/d$ is attained identically on the body diagonal $\mathbf{1}_d = (1,\dots,1)$, the upper bound $1$ is attained identically on every coordinate axis $e_k$, and the exact extremal spread is $1 - \frac{1}{d} = \frac{d-1}{d}$ (giving $\frac{1}{2}$ in $d=2$, $\frac{2}{3}$ in $d=3$, and $\frac{3}{4}$ with lower ratio $\frac{1}{4}$ in $d=4$).
+\item \emph{Sharp sextic bounds:} $\frac{1}{d^2}\norm{p}^6 \le I_6(p) \le \norm{p}^6$.
+\end{enumerate}
+\hfill\leanid{[invI4_sharp_lower_bound, invI4_lower_bound_attained_diagonal, invI4_sharp_upper_bound,}\\
+\hfill\leanid{invI4_upper_bound_attained_axis, invI4_directional_ratio_spread, invI4_4d_sharp_bounds, invI6_sharp_bounds]}
+\end{theorem}
+
+\begin{theorem}[Canonical Traceless Hypercubic Harmonic $H_4$ and $\mathrm{SO}(d)$ Lie Derivative]
+\label{thm:harm_h4}
+Let $d \ge 1$ and define the algebraic $\mathrm{SO}(d)$ rotation generator $L_{\mu\nu} f(p) := p_\mu \partial_\nu f(p) - p_\nu \partial_\mu f(p)$.
+\begin{enumerate}
+\item \emph{Exact harmonicity and extremal values:} $\Delta_p H_4(p) = \sum_{\mu=1}^d \partial_\mu^2 H_4(p) = 0$ identically on $K^d$. On coordinate axes and the body diagonal,
+\begin{equation}
+\frac{H_4(e_1)}{\norm{e_1}^4} = \frac{d-1}{d+2}, \qquad
+\frac{H_4(\mathbf{1}_d)}{\norm{\mathbf{1}_d}^4} = -\frac{2(d-1)}{d(d+2)}
+\end{equation}
+(specializing in $d=4$ to $+1/2$ on coordinate axes and $-1/4$ on the body diagonal).
+\item \emph{Rotation annihilation vs.\ non-annihilation:} For all $\mu,\nu$ and $p \in K^d$,
+\begin{equation}
+L_{\mu\nu}(\norm{p}^2) = 0, \qquad L_{\mu\nu}(\norm{p}^4) = 0, \qquad
+L_{\mu\nu} I_4(p) = L_{\mu\nu} H_4(p) = 4 p_\mu p_\nu (p_\nu^2 - p_\mu^2).
+\end{equation}
+Whenever $\mu \neq \nu$, the witness $w = e_\mu + 2 e_\nu$ satisfies $L_{\mu\nu} H_4(w) = 24 \neq 0$.
+\end{enumerate}
+\hfill\leanid{[harmH4_harmonic_and_extremals, so_rotation_annihilates_iso_not_H4]}
+\end{theorem}
+
+Figure~\ref{fig:anisotropy} illustrates the angular behavior of $I_4$, $H_4$, and $L_{01} H_4$ together with the dimension scaling of the sharp extremal ratios and $O(a^2)$ dispersion spreads established in Sections~\ref{sec:bd_invariants} and~\ref{sec:dispersion}.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig1_hypercubic_anisotropy_and_h4.pdf}
+\caption{Hypercubic quartic invariants and dimension scaling. (a)~Azimuthal profile in the $(p_0,p_1)$-plane of $I_4(\hat{n})/\norm{\hat{n}}^4$, the traceless harmonic $H_4(\hat{n})/\norm{\hat{n}}^4$, and its $\mathrm{SO}(2)$ Lie derivative $L_{01}H_4$, marking the exact 3-4-5 rational witness $337/625$ (Theorems~\ref{thm:sharp_bounds}, \ref{thm:harm_h4}, \ref{thm:cayley_so2}). (b)~Dimension scaling of the body-diagonal minimum $1/d$, directional spread $(d-1)/d$, and $O(a^2)$ phase-velocity dispersion spread $\frac{d-1}{12d}$ highlighting the 4D constants $1/4$ and $1/16$ (Theorems~\ref{thm:sharp_bounds}, \ref{thm:disp_aniso}).}
+\label{fig:anisotropy}
+\end{figure}
+
+\section{Lattice Dispersion Anisotropy and Symmetric-Difference Error Constants}
+\label{sec:dispersion}
+
+To remain strictly zero-Mathlib and zero-axiom while bridging real-space finite differences to momentum-space symbols, we abstract trigonometric pairs over $K$ via \leanid{AnglePair K} (a pair $(c,s) : K \to K$ satisfying $c(0)=1$, $s(0)=0$, even/odd parity, angle-addition laws, and $c(x)^2 + s(x)^2 = 1$) and \leanid{CosineBracket K} (which adjoins the universal alternating Taylor brackets $x^2 - \frac{x^4}{12} \le 2(1-c(x)) \le x^2 - \frac{x^4}{12} + \frac{x^6}{360}$ and $x - \frac{x^3}{6} \le s(x) \le x - \frac{x^3}{6} + \frac{x^5}{120}$ for $x \ge 0$, valid for all $x \in \R$). All truncated polynomial theorems hold unconditionally over every ordered field $K$ with no trigonometric hypothesis.
+
+On $K^d$ at spacing $a > 0$, the standard $2d$-point hypercubic lattice Laplacian and symmetric difference operator are
+\begin{equation}
+(\Delta_a \psi)(x) := \frac{1}{a^2}\sum_{\mu=1}^d \bigl(2\psi(x) - \psi(x + a e_\mu) - \psi(x - a e_\mu)\bigr), \qquad
+(D_\mu^s \psi)(x) := \frac{\psi(x+a e_\mu) - \psi(x-a e_\mu)}{2a}.
+\end{equation}
+
+\begin{theorem}[Real-Space Eigenfunction Identity, Spectral Ceiling, and $B_d$-Invariance]
+\label{thm:lapl_pw}
+For any \leanid{AnglePair K}, $a > 0$, and $p, x \in K^d$:
+\begin{enumerate}
+\item On the plane wave $\psi_p(x) := c(\langle p, x\rangle)$, $(\Delta_a \psi_p)(x) = \DeltaHat_a(p)\,\psi_p(x)$ with exact symbol
+\begin{equation}
+\DeltaHat_a(p) := \frac{2}{a^2}\sum_{\mu=1}^d \bigl(1 - c(a p_\mu)\bigr).
+\end{equation}
+\item $0 \le \DeltaHat_a(p) \le \frac{4d}{a^2}$ for all $p \in K^d$, and $\DeltaHat_a$ is strictly $B_d$-invariant.
+\end{enumerate}
+\hfill\leanid{[discrete_laplacian_plane_wave_eigenvalue, lattice_laplacian_nonneg_and_ceiling, lattice_laplacian_bd_invariant]}
+\end{theorem}
+
+\begin{theorem}[Exact Two-Sided Taylor Brackets and Unconditional Polynomial Hierarchy]
+\label{thm:taylor_bracket}
+Let $\DeltaHat_a^{(4)}(p) := \norm{p}^2 - \frac{a^2}{12} I_4(p)$ and $R_6(a,p) := \DeltaHat_a(p) - \DeltaHat_a^{(4)}(p)$.
+\begin{enumerate}
+\item Under \leanid{CosineBracket K}, for all $a > 0$ and $p \in K^d$,
+\begin{equation}
+\DeltaHat_a^{(4)}(p) \le \DeltaHat_a(p) \le \DeltaHat_a^{(4)}(p) + \frac{a^4}{360} I_6(p), \qquad
+0 \le R_6(a,p) \le \frac{a^4}{360}\norm{p}^6.
+\end{equation}
+\item Unconditionally over any ordered field $K$, for all $x \in K$ with $x^2 \le 30$ (covering the entire Brillouin zone $[-\pi,\pi]$ since $\pi^2 < 10 < 30$), the alternating Taylor polynomials $T_{2k}(x)$ of $2(1-\cos x)$ satisfy $T_4(x) \le T_8(x) \le T_6(x) \le T_2(x)$.
+\end{enumerate}
+\hfill\leanid{[lattice_laplacian_taylor_bracket, taylor_alternating_unconditional_brackets]}
+\end{theorem}
+
+\begin{theorem}[Sharp $O(a^2)$ Phase-Velocity Anisotropy and Non-Truncated 4D Separation]
+\label{thm:disp_aniso}
+Let $d \ge 1$ and $a > 0$.
+\begin{enumerate}
+\item \emph{Sharp envelope:} For all $p \in K^d$,
+\begin{equation}
+\norm{p}^2 - \frac{a^2}{12}\norm{p}^4 \le \DeltaHat_a^{(4)}(p) \le \norm{p}^2 - \frac{a^2}{12d}\norm{p}^4.
+\end{equation}
+\item \emph{Exact directional spread:} At fixed norm squared $\rho = \norm{p_{\mathrm{diag}}}^2 = d r^2$ ($r \neq 0$), the relative phase-velocity anisotropy between the body diagonal and coordinate axis is
+\begin{equation}
+\frac{\DeltaHat_a^{(4)}(p_{\mathrm{diag}})}{\rho} - \frac{\rho - \frac{a^2}{12}\rho^2}{\rho} = \frac{d-1}{12d} a^2 \rho,
+\end{equation}
+evaluating to $\frac{1}{24}a^2\rho$ ($d=2$), $\frac{1}{18}a^2\rho$ ($d=3$), and $\frac{1}{16}a^2\rho$ ($d=4$). In $d=4$, the square-root-free equal-norm pair $p_{\mathrm{axis}} = (2r,0,0,0)$ and $p_{\mathrm{diag}} = (r,r,r,r)$ ($\rho = 4r^2$) satisfies $\DeltaHat_a^{(4)}(p_{\mathrm{diag}}) - \DeltaHat_a^{(4)}(p_{\mathrm{axis}}) = \frac{1}{16}a^2\rho^2$ identically.
+\item \emph{Certified non-truncated 4D separation:} Under \leanid{CosineBracket K}, for all $a > 0$, $r \neq 0$, and $a^2\rho = 4a^2 r^2 < \frac{45}{2}$ (which covers every axis ray in the 4D Brillouin zone since $2a|r| \le \pi \implies 4a^2 r^2 \le \pi^2 < 10 < 22.5$),
+\begin{equation}
+\DeltaHat_a(p_{\mathrm{diag}}) - \DeltaHat_a(p_{\mathrm{axis}}) \ge \frac{1}{16}a^2\rho^2 - \frac{1}{360}a^4\rho^3 > 0.
+\end{equation}
+\end{enumerate}
+\hfill\leanid{[disp4_sharp_directional_envelope, disp4_exact_anisotropy_spread,}\\
+\hfill\leanid{disp4_anisotropy_dimensions_2_3_4, nonlinear_dispersion_strict_anisotropy_4d]}
+\end{theorem}
+
+\begin{theorem}[Symmetric-Difference $a^2/6$ Constant and Sharp Lie-Algebra Variation Bound]
+\label{thm:symdiff}
+Let $a > 0$ and $\mu,\nu \in \{1,\dots,d\}$.
+\begin{enumerate}
+\item Under \leanid{CosineBracket K}, for $p_\mu \ge 0$, $D_\mu^s s(\langle p, \cdot\rangle)(x) = \frac{s(a p_\mu)}{a} c(\langle p, x\rangle)$ and
+\begin{equation}
+-\frac{a^2}{6} p_\mu^3 \le \frac{s(a p_\mu)}{a} - p_\mu \le -\frac{a^2}{6} p_\mu^3 + \frac{a^4}{120} p_\mu^5,
+\end{equation}
+recovering Version~1's exact $a^2/6$ discretization constant. The discrete rotational generator $(L_{\mu\nu}^{(a)}\psi)(x) := x_\mu (D_\nu^s \psi)(x) - x_\nu (D_\mu^s \psi)(x)$ is strictly antisymmetric ($L_{\mu\nu}^{(a)} = -L_{\nu\mu}^{(a)}$, $L_{\mu\mu}^{(a)} = 0$).
+\item For the $O(a^2)$ dispersion symbol, $L_{\mu\nu}\DeltaHat_a^{(4)}(p) = -\frac{a^2}{3} p_\mu p_\nu (p_\nu^2 - p_\mu^2) = -\frac{a^2}{12} L_{\mu\nu} H_4(p)$. Using the pure-algebraic identity
+\begin{equation}
+(x^2 + y^2)^4 - 16 x^2 y^2 (y^2 - x^2)^2 = \bigl((x^2 - y^2)^2 - 4 x^2 y^2\bigr)^2 \ge 0,
+\end{equation}
+we obtain the sharp bound $|L_{\mu\nu}\DeltaHat_a^{(4)}(p)| \le \frac{a^2}{12}\norm{p}^4$ for all $\mu \neq \nu$ and $p \in K^d$.
+\end{enumerate}
+\hfill\leanid{[symmetric_difference_plane_wave_and_a2_over_6, discrete_rotational_generator_antisymmetry,}\\
+\hfill\leanid{disp4_rotational_variation_exact, disp4_rotational_variation_sharp_bound]}
+\end{theorem}
+
+\section{Symanzik \texorpdfstring{$O(a^2)$}{O(a\^{}2)}-Improved Isotropic Stencils and the Critical Dimension \texorpdfstring{$d=4$}{d=4}}
+\label{sec:symanzik}
+
+To cancel the $O(a^2)$ hypercubic anisotropy term $-\frac{a^2}{12}I_4(p)$, we consider the three elementary $B_d$-invariant lattice shells on $a\Z^d$: nearest neighbors (Shell~1, $2d$ offsets $\pm e_\mu$), axial distance-2 neighbors (Shell~2, $2d$ offsets $\pm 2e_\mu$), and face-diagonal distance-$\sqrt{2}$ neighbors (Shell~3, $2d(d-1)$ offsets $\pm e_\mu \pm e_\nu$ for $\mu \neq \nu$). Their exact momentum-space symbols are
+\begin{align}
+\DeltaHat^{(1)}_a(p) &= \frac{2}{a^2}\sum_{\mu=1}^d \bigl(1 - c(a p_\mu)\bigr), \qquad
+\DeltaHat^{(2,\mathrm{ax})}_a(p) = \frac{2}{a^2}\sum_{\mu=1}^d \bigl(1 - c(2a p_\mu)\bigr), \\
+\DeltaHat^{(\mathrm{diag})}_a(p) &= \frac{1}{a^2}\sum_{\mu \neq \nu}\bigl(2 - c(a(p_\mu + p_\nu)) - c(a(p_\mu - p_\nu))\bigr).
+\end{align}
+
+\begin{theorem}[Face-Diagonal Summation Identities and Pure 4D $D_4$ Fourth-Order Isotropy]
+\label{thm:shelldiag}
+On plane waves $\psi_p(x) = c(\langle p, x\rangle)$, the real-space operators $\Delta^{(2,\mathrm{ax})}_a$ and $\Delta^{(\mathrm{diag})}_a$ have exact eigenvalues $\DeltaHat^{(2,\mathrm{ax})}_a(p)$ and $\DeltaHat^{(\mathrm{diag})}_a(p)$. Moreover, for every $d \ge 1$ and $p \in K^d$,
+\begin{align}
+\frac{1}{2}\sum_{\mu \neq \nu}\bigl[(p_\mu+p_\nu)^2 + (p_\mu-p_\nu)^2\bigr] &= 2(d-1)\norm{p}^2, \\
+\frac{1}{2}\sum_{\mu \neq \nu}\bigl[(p_\mu+p_\nu)^4 + (p_\mu-p_\nu)^4\bigr] &= 6\norm{p}^4 + 2(d-4) I_4(p), \label{eq:diag_deg4} \\
+\frac{1}{2}\sum_{\mu \neq \nu}\bigl[(p_\mu+p_\nu)^6 + (p_\mu-p_\nu)^6\bigr] &= 30\norm{p}^2 I_4(p) + (2d-32) I_6(p).
+\end{align}
+In particular, at the critical dimension $d = 4$ (where the $24$ face-diagonal offsets form the $D_4$ root system / 24-cell \cite{Celmaster1982}), the coefficient $2(d-4)$ vanishes identically, so the pure face-diagonal stencil $\frac{1}{6}\DeltaHat^{(\mathrm{diag})}_a(p)$ has zero $I_4(p)$ anisotropy by itself:
+\begin{equation}
+\frac{1}{6}\mathrm{shellDiagT6}_4(a,p) = \norm{p}^2 - \frac{a^2}{12}\norm{p}^4 + \frac{a^4}{360}\bigl(5\norm{p}^2 I_4(p) - 4 I_6(p)\bigr).
+\end{equation}
+\hfill\leanid{[shell2_plane_wave_eigenvalue, shellDiag_plane_wave_eigenvalue,}\\
+\hfill\leanid{shellDiag_degree2_degree4_degree6_identities, d4_face_diagonal_pure_isotropy]}
+\end{theorem}
+
+\begin{theorem}[Universal Mehrstellen Stencil, $d \ge 5$ Negativity Obstruction, and 4D $O(a^4)$ Face-Splitting]
+\label{thm:mehrstellen}
+Combining Shell~1 with weight $w_1 = \frac{4-d}{3}$ and Shell~3 with universal weight $w_{\mathrm{diag}} = \frac{1}{6}$:
+\begin{enumerate}
+\item For every $d \ge 1$, both $I_4(p)$ and all $d$-dependence cancel identically through $O(a^4)$:
+\begin{equation}
+\frac{4-d}{3}\mathrm{shell1T6}(a,p) + \frac{1}{6}\mathrm{shellDiagT6}_d(a,p) = \norm{p}^2 - \frac{a^2}{12}\norm{p}^4 + \frac{a^4}{360}\bigl(5\norm{p}^2 I_4(p) - 4 I_6(p)\bigr).
+\end{equation}
+\item Explicitly, $(w_1, w_{\mathrm{diag}})$ equals $(\frac{2}{3}, \frac{1}{6})$ in $d=2$ (9-point Mehrstellen stencil \cite{PatraKarttunen2006}), $(\frac{1}{3}, \frac{1}{6})$ in $d=3$ (19-point stencil), and $(0, \frac{1}{6})$ in $d=4$ (25-point $D_4$ stencil). For every $d \ge 5$, $w_1 = \frac{4-d}{3} < 0$.
+\item In $d=4$, the normalized $O(a^4)$ residual $(5\norm{p}^2 I_4(p) - 4 I_6(p))/\norm{p}^6$ accidentally coincides on the coordinate axis $(2,0,0,0)$ and the body diagonal $(1,1,1,1)$ (both equal to $1$), yet jumps to $\frac{3}{2}$ on the 2-face diagonal $(1,1,0,0)$, demonstrating genuine residual $O(a^4)$ anisotropy of magnitude $\frac{a^4}{720}\norm{p}^6$.
+\end{enumerate}
+\hfill\leanid{[mehrstellen_isotropic_stencil_cancellation, mehrstellen_explicit_d2_d3_d4_weights,}\\
+\hfill\leanid{mehrstellen_d5_positivity_obstruction, mehrstellen_4d_o4_axis_diagonal_coincidence_and_face_splitting]}
+\end{theorem}
+
+\begin{theorem}[Symanzik Axial Distance-2 Stencil: Full $O(a^2)$ Cancellation and Momentum Positivity]
+\label{thm:symanzik_axial}
+Define the Symanzik axial improved Laplacian $\DeltaHat^{\mathrm{Sym,ax}}_a(p) := \frac{4}{3}\DeltaHat^{(1)}_a(p) - \frac{1}{12}\DeltaHat^{(2,\mathrm{ax})}_a(p)$ \cite{Symanzik1983I}.
+\begin{enumerate}
+\item \emph{Full $O(a^2)$ cancellation:} For every $d \ge 1$, both $I_4(p)$ and $\norm{p}^4$ cancel identically at $O(a^2)$, leaving $\frac{4}{3}\mathrm{shell1T6}(a,p) - \frac{1}{12}\mathrm{shell2T6}(a,p) = \norm{p}^2 - \frac{a^4}{90}I_6(p)$, whose $O(a^4)$ normalized directional spread is $\frac{d^2-1}{90 d^2}a^4\norm{p}^4$ ($\frac{1}{120}$ in 2D, $\frac{4}{405}$ in 3D, $\frac{1}{96}$ in 4D).
+\item \emph{Strict Brillouin-zone momentum-space positivity:} Despite the negative spatial weight $c_2 = -\frac{1}{12} < 0$, the exact double-angle factorization $1 - c(2x) = 2(1-c(x))(1+c(x))$ yields
+\begin{equation}
+\DeltaHat^{\mathrm{Sym,ax}}_a(p) = \frac{2}{a^2}\sum_{\mu=1}^d \bigl(1 - c(a p_\mu)\bigr)\frac{7 - c(a p_\mu)}{6} \ge \DeltaHat^{(1)}_a(p) \ge 0
+\end{equation}
+everywhere on $K^d$ (zero tree-level ghosts or doublers).
+\item \emph{Non-truncated $O(a^4)$ envelope:} Under \leanid{CosineBracket K}, for all $a > 0$ and $p \in K^d$,
+\begin{equation}
+\norm{p}^2 - \frac{4}{135}a^4 I_6(p) \le \DeltaHat^{\mathrm{Sym,ax}}_a(p) \le \norm{p}^2 + \frac{1}{270}a^4 I_6(p).
+\end{equation}
+\end{enumerate}
+\hfill\leanid{[symanzik_axial_stencil_full_o2_cancellation, symanzik_axial_momentum_positivity,}\\
+\hfill\leanid{symanzik_axial_o4_directional_spread, symanzik_axial_non_truncated_o4_bracket]}
+\end{theorem}
+
+\begin{theorem}[Complete One-Parameter Classification and Spatial-Weight Nonnegativity]
+\label{thm:oneparam}
+Consider any 3-shell linear combination $w_1 \DeltaHat^{(1)}_a + c_2 \DeltaHat^{(2,\mathrm{ax})}_a + w_{\mathrm{diag}}\DeltaHat^{(\mathrm{diag})}_a$ in dimension $d \ge 2$.
+\begin{enumerate}
+\item Normalization ($\norm{p}^2$ coefficient $= 1$) and $O(a^2)$ isotropy ($I_4(p)$ coefficient $= 0$) hold if and only if there exists $t \in K$ such that
+\begin{equation}
+w_1(t) = \frac{4 - d(1-t)}{3}, \qquad c_2(t) = -\frac{t}{12}, \qquad w_{\mathrm{diag}}(t) = \frac{1-t}{6},
+\end{equation}
+producing the purely $\mathrm{SO}(d)$-isotropic $O(a^2)$ symbol $\norm{p}^2 - \frac{1-t}{12}a^2\norm{p}^4$, interpolating between Mehrstellen ($t=0$) and Symanzik axial ($t=1$).
+\item All three spatial weights $(w_1(t), c_2(t), w_{\mathrm{diag}}(t))$ are simultaneously nonnegative if and only if $t \le 0$ and $d(1-t) \le 4$. Consequently:
+  \begin{itemize}
+  \item for $d=2$, the nonnegative-weight family is the interval $t \in [-1, 0]$;
+  \item for $d=3$, it narrows to $t \in [-\frac{1}{3}, 0]$;
+  \item for $d=4$, \textbf{$t = 0$ is unique} (the pure 24-cell $D_4$ face-diagonal stencil $w_1 = c_2 = 0$, $w_{\mathrm{diag}} = \frac{1}{6}$);
+  \item for every $d \ge 5$, the nonnegative-weight set is \textbf{strictly empty}.
+  \end{itemize}
+\end{enumerate}
+\hfill\leanid{[one_parameter_isotropic_family_classification, isotropic_family_nonneg_weights_characterization]}
+\end{theorem}
+
+Figure~\ref{fig:symanzik} plots the 1-parameter spatial-weight phase diagram and compares the 4D directional anisotropy across the standard 8-point, 24-cell $D_4$, and Symanzik axial stencils.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig2_symanzik_stencil_phase_diagram.pdf}
+\caption{Symanzik $O(a^2)$-isotropic stencil classification and 4D anisotropy reduction. (a)~Affine 1-parameter family $w_1(t) = \frac{4 - d(1-t)}{3}$ showing the nonnegative-weight region ($t \le 0, w_1 \ge 0$), collapsing to the unique 4D $D_4$ point $(t=0, w_1=0)$ and becoming empty for $d \ge 5$ (Theorem~\ref{thm:oneparam}). (b)~4D relative directional anisotropy versus $a\norm{p}$: standard 8-point scaling $\frac{1}{16}a^2\rho$ (Theorem~\ref{thm:disp_aniso}) versus $O(a^4)$ scaling $\frac{1}{720}a^4\rho^2$ ($D_4$ face-splitting, Theorem~\ref{thm:mehrstellen}) and $\frac{1}{96}a^4\rho^2$ (Symanzik axial, Theorem~\ref{thm:symanzik_axial}).}
+\label{fig:symanzik}
+\end{figure}
+
+\section{Finite-Lattice Gaussian Ward Identity and Cayley \texorpdfstring{$\mathrm{SO}(2,K)$}{SO(2,K)} Equivalence}
+\label{sec:gaussian_ward}
+
+We now mechanize the exact momentum-space Gaussian propagator Ward identity and the algebraic Lie-algebra-to-group equivalence from Version~1, sharpening them into exact rational identities over $K$. Define $G_a(p) := (\DeltaHat_a^{(4)}(p) + m^2)^{-1}$ and its $O(a^2)$-isotropic counterpart $G_a^{\mathrm{iso},t}(p) := (\norm{p}^2 - \frac{1-t}{12}a^2\norm{p}^4 + m^2)^{-1}$.
+
+\begin{theorem}[Gaussian Propagator Ward Identity, BZ Nonnegativity, and Symanzik Cancellation]
+\label{thm:gauss_ward}
+For every $d \ge 2$, $a, m \in K$, and $\mu, \nu \in \{1,\dots,d\}$:
+\begin{enumerate}
+\item \emph{Exact Ward identity:}
+\begin{equation}
+L_{\mu\nu} G_a(p) = \frac{a^2}{3}\frac{p_\mu p_\nu (p_\nu^2 - p_\mu^2)}{(\DeltaHat_a^{(4)}(p) + m^2)^2} = \frac{a^2}{12}\frac{L_{\mu\nu} H_4(p)}{(\DeltaHat_a^{(4)}(p) + m^2)^2}.
+\end{equation}
+\item \emph{Brillouin-zone nonnegativity and sharp $O(a^2)$ bound:} Whenever $a^2 p_\mu^2 \le 12$ for all $\mu$ (covering $[-\pi/a,\pi/a]^d$), $\DeltaHat_a^{(4)}(p) \ge 0$. For every $p$ with $\DeltaHat_a^{(4)}(p) \ge 0$, $m > 0$, and $\mu \neq \nu$,
+\begin{equation}
+|L_{\mu\nu} G_a(p)| \le \frac{a^2}{12 m^4}\norm{p}^4.
+\end{equation}
+\item \emph{Symanzik $O(a^2)$ Ward cancellation:} For every $t \in K$, $L_{\mu\nu} G_a^{\mathrm{iso},t}(p) = 0$ identically.
+\end{enumerate}
+\hfill\leanid{[gaussian_propagator_ward_identity, disp4_nonneg_on_brillouin_zone,}\\
+\hfill\leanid{gaussian_propagator_o_a2_ward_bound, symanzik_gaussian_propagator_o2_ward_vanishes]}
+\end{theorem}
+
+\begin{theorem}[Rational Cayley $\mathrm{SO}(2,K)$ Group Law and Lie-Algebra-to-Group Equivalence]
+\label{thm:cayley_so2}
+Define the rational Cayley/Weierstrass rotation $R(t)(x,y) := \frac{1}{1+t^2}\bigl((1-t^2)x - 2ty,\; 2tx + (1-t^2)y\bigr)$ for $t \in K$.
+\begin{enumerate}
+\item $R(t)$ is orthogonal with $\det R(t) = 1$, preserves $\norm{p}^2$ and $\norm{p}^4$ identically, and obeys the exact group law $R(0)=I$, $R(-t)=R(t)^{-1}$, and $R(t_1) R(t_2) = R\!\left(\frac{t_1+t_2}{1-t_1 t_2}\right)$ for $t_1 t_2 \neq 1$.
+\item \emph{Exact finite-rotation $I_4$ defect:} For every $t \in K$,
+\begin{equation}
+I_4(R(t) e_1) = 1 - \frac{8 t^2 (1-t^2)^2}{(1+t^2)^4}, \qquad
+I_4(R(1/2) e_1) = \frac{337}{625}, \qquad
+I_4(R(1/2) e_1) - I_4(e_1) = -\frac{288}{625}.
+\end{equation}
+\item \emph{Algebraic Lie-algebra-to-group equivalence:} For any $B_2$-invariant quartic $P(x,y) = \alpha(x^2+y^2)^2 + \beta(x^4+y^4)$, finite invariance $P(R(t)(x,y)) = P(x,y)$ for all $t,x,y \in K$ holds if and only if $L_{01} P \equiv 0$, if and only if $\beta = 0$.
+\item \emph{$B_d + \mathrm{SO}(d) \implies O(d)$ generation:} For any group action with determinant homomorphism into $\{\pm 1\}$ containing a reflection $r$ with $\det r = -1$, invariance under $r$ and $\mathrm{SO} = \{g : \det g = 1\}$ implies invariance under all $g$ with $\det g \in \{\pm 1\}$.
+\end{enumerate}
+\hfill\leanid{[cayley_rational_so2_orthogonal_and_det, cayley_so2_group_law, cayley_so2_invI4_exact_defect,}\\
+\hfill\leanid{lie_algebra_iff_cayley_so2_invariance_quartic, bd_plus_so_generates_od]}
+\end{theorem}
+
+\begin{theorem}[Concrete 3-4-5 Finite-Rotation Ward Witness and Rational Non-Vacuity]
+\label{thm:rat_witness}
+At $t = 1/2$, $R(1/2) e_1 = (3/5, 4/5)$ produces the exact finite-rotation Gaussian Ward breaking
+\begin{equation}
+G_a(R(1/2) e_1) - G_a(e_1) = \frac{-24 a^2 / 625}{\bigl(1 - \frac{a^2}{12} + m^2\bigr)\bigl(1 - \frac{337 a^2}{7500} + m^2\bigr)} \neq 0 \qquad (a \neq 0).
+\end{equation}
+Instantiating \leanid{OrderedField Rat} at $a = 1/10, m = 1$ yields the exact rational difference $-\frac{345600}{3597691537}$, certifying non-vacuity of the entire algebraic hierarchy over $\Q$.
+\hfill\leanid{[gaussian_ward_exact_3_4_5_finite_rotation_breaking, rat_nonvacuity_instantiation_witness]}
+\end{theorem}
+
+\section{Sharp Finite-Lattice vs.\ Continuum OS/Wightman Obstructions}
+\label{sec:obstructions}
+
+Having proved the positive algebraic and $O(a^2)$ Symanzik cancellation theorems, we now prove via explicit counterexamples why finite-lattice symmetry and $O(a^2)$ kinetic isotropy do \emph{not} imply continuum $\mathrm{SO}(4)$ restoration or the Wightman axioms.
+
+\begin{theorem}[Marginal Quartic Anisotropy Persistence and Anisotropic Stiffness Obstructions]
+\label{thm:quartic_persist}
+Let $d \ge 2$ and consider the cubic-anisotropy potential $V(\phi) := \frac{m^2}{2}\norm{\phi}^2 + \frac{g_0}{4}\norm{\phi}^4 + \frac{g_{\mathrm{cub}}}{4} I_4(\phi)$ \cite{Aharony1973} paired with any $O(a^2)$-isotropic Symanzik kinetic term.
+\begin{enumerate}
+\item $V$ is strictly $B_d$-invariant, yet $L_{\mu\nu} V(\phi) = g_{\mathrm{cub}} \phi_\mu \phi_\nu (\phi_\nu^2 - \phi_\mu^2)$ is strictly nonzero whenever $g_{\mathrm{cub}} \neq 0$ (witness $w = e_1 + 2e_2$ gives $L_{01} V(w) = 6 g_{\mathrm{cub}} \neq 0$).
+\item The normalized quartic axis-vs.-diagonal gap equals $\frac{d-1}{4d} g_{\mathrm{cub}}$, and in $d=4$ the equal-norm pair $(2r,0,0,0)$ vs.\ $(r,r,r,r)$ gives $V(2r,0,0,0) - V(r,r,r,r) = 3 g_{\mathrm{cub}} r^4$---completely independent of lattice spacing $a > 0$ and strictly homogeneous of degree 4 under UV rescaling $\phi \mapsto \lambda\phi$. Thus $B_d$ invariance plus $O(a^2)$ kinetic isotropy does \textbf{not} restore $\mathrm{SO}(d)$ as $a \to 0$ unless $g_{\mathrm{cub}}(a) \to 0$ dynamically.
+\item Similarly, relaxing coordinate-swap symmetry $\tau_{ij}$ to $(\Z/2\Z)^d$ yields the diagonal quadratic form $Q_c(p) = \sum_\mu c_\mu p_\mu^2$, which is $(\Z/2\Z)^d$-invariant yet breaks $\mathrm{SO}(d)$ at $O(1)$ via $L_{\mu\nu} Q_c(p) = 2(c_\nu - c_\mu) p_\mu p_\nu \neq 0$ whenever $c_\mu \neq c_\nu$.
+\end{enumerate}
+\hfill\leanid{[anisotropic_quartic_coupling_persistence, anisotropic_quartic_4d_and_scale_invariance,}\\
+\hfill\leanid{anisotropic_quadratic_stiffness_persistence]}
+\end{theorem}
+
+\begin{theorem}[Integer Orthogonal Rigidity $O(d,\Z) = B_d$ and Pythagorean Witness]
+\label{thm:int_orth}
+Every orthogonal integer matrix $R \in M_d(\Z)$ satisfying $\sum_\mu R_{\mu\nu}^2 = 1$ and $\sum_\mu R_{\mu\nu_1} R_{\mu\nu_2} = 0$ ($\nu_1 \neq \nu_2$) is a signed permutation matrix: there exist an injection $\pi : \mathrm{Fin}\,d \to \mathrm{Fin}\,d$ and signs $\sigma_\nu \in \{\pm 1\}$ such that $R_{\mu\nu} = \sigma_\nu \delta_{\mu,\pi(\nu)}$. Consequently, no continuous subgroup of $\mathrm{SO}(d)$ preserves $a\Z^d$ at fixed $a > 0$. Concretely, the rational rotation $R_{3,4,5} = \frac{1}{5}\begin{pmatrix}3 & -4 \\ 4 & 3\end{pmatrix} \in \mathrm{SO}(2,\Q)$ preserves $\norm{p}^2$ identically yet maps $(1,0) \mapsto (3/5, 4/5) \notin \Z^2$.
+\hfill\leanid{[integer_orthogonal_matrix_is_signed_permutation, pythagorean_rotation_breaks_integer_lattice]}
+\end{theorem}
+
+\begin{theorem}[Brillouin-Zone Periodicity, Lorentz Boost Spectral-Ceiling Overflow, and Finite-Volume Obstructions]
+\label{thm:wightman_obstructions}
+At any fixed lattice spacing $a > 0$ or finite box side $L \ge 1$:
+\begin{enumerate}
+\item \emph{Brillouin-zone periodicity:} If $c(x + T) = c(x)$ ($T > 0$), then $\DeltaHat_a(p + \frac{T}{a}e_\mu) = \DeltaHat_a(p)$ whereas $\norm{p + \frac{T}{a}e_\mu}^2 > \norm{p}^2$ for $p_\mu \ge 0$.
+\item \emph{Lorentz boost overflow against Wightman spectrum condition:} Rational Lorentz boosts $(\gamma, \beta\gamma) = \bigl(\frac{u^2+1}{2u}, \frac{u^2-1}{2u}\bigr)$ ($u \neq 0$) satisfy $\gamma^2 - (\beta\gamma)^2 = 1$ and preserve the relativistic mass shell $E'^2 - p'^2 = E^2 - p^2 = m^2$. Yet for every $d \ge 1$, $a > 0$, and $m > 0$, the explicit rational boost $u = \frac{4}{m}(1 + \frac{4d}{a^2}) + 4 > 1$ yields boosted momentum $p' = (\beta\gamma) m$ satisfying
+\begin{equation}
+p'^2 > \frac{4d}{a^2} \ge \DeltaHat_a(p) \qquad \forall p \in K^d.
+\end{equation}
+Hence no Lorentz-covariant unbounded mass-shell hyperboloid (required by the Wightman spectrum condition $\operatorname{spec}(P) \subset \overline{V}_+$ \cite{StreaterWightman1964}) can exist at fixed $a > 0$.
+\item \emph{Finite-volume discreteness and boundedness:} On a finite periodic lattice $\mathrm{Fin}\,L$, the cyclic translation operator $T(x) = (x+1) \bmod L$ satisfies $T^L = I$, and every finite-dimensional diagonal operator $H$ with spectrum $\lambda : \mathrm{Fin}\,N \to K$ obeys $|\langle \psi, H\psi\rangle| \le M\norm{\psi}^2$ with $M = \sum_{i=1}^N |\lambda_i| < \infty$, obstructing unbounded continuum generators.
+\item \emph{Dyadic decay arithmetic (Version~1 Theorem~4.2 core):} For every $n \in \N$, $n \le 2^n$ implies $\frac{n}{4^n} \le \frac{1}{2^n}$; this certifies the elementary arithmetic factor $\eta_n^2 |\log_2 \eta_n| \to 0$ at $\eta_n = 2^{-n}$ while leaving any dynamical Yang--Mills prefactor $C(\Lambda_{\mathrm{YM}})$ unproved and explicitly fenced.
+\end{enumerate}
+\hfill\leanid{[brillouin_zone_periodicity_obstruction, lorentz_boost_exceeds_lattice_spectral_ceiling,}\\
+\hfill\leanid{finite_volume_discrete_translation_order, finite_dimensional_diagonal_operator_bounded,}\\
+\hfill\leanid{dyadic_eta2_log_vanishing_certificate, wightman_os_finite_lattice_vs_continuum_separation]}
+\end{theorem}
+
+Figure~\ref{fig:obstructions} contrasts the $O(1)$ marginal quartic persistence against $O(a^2)$ standard Gaussian and $O(a^4)$ Symanzik breaking, and visualizes the rational Lorentz-boost overflow above the 4D lattice spectral ceiling $4d/a^2$.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig3_gaussian_ward_and_obstructions.pdf}
+\caption{Scaling dichotomy and fixed-$a$ Wightman spectrum-condition obstruction. (a)~Log-log scaling versus lattice spacing $a$: $O(1)$ marginal quartic anisotropy persistence ($g_{\mathrm{cub}}=0.1$, Theorem~\ref{thm:quartic_persist}) versus $\Theta(a^2)$ standard 3-4-5 Gaussian Ward breaking (Theorem~\ref{thm:rat_witness}) and $\Theta(a^4)$ Symanzik axial breaking (Theorem~\ref{thm:gauss_ward}). (b)~Boosted relativistic momentum squared $p'(u)^2 = \bigl(\frac{u^2-1}{2u}m\bigr)^2$ crossing the 4D lattice spectral ceiling $4d/a^2$ at fixed $a = 0.8$ (Theorem~\ref{thm:wightman_obstructions}).}
+\label{fig:obstructions}
+\end{figure}
+
+\section{Verification Architecture and 1:1 Theorem Cross-Reference Ledger}
+\label{sec:verification}
+
+All 66 headline theorems across Sections~\ref{sec:bd_invariants}--\ref{sec:obstructions} are independently verified through two orthogonal, deterministic pipelines in the public MIT repository \leanid{lluiseriksson/hypercubic-anisotropy-symanzik-v2} (tag~\texttt{v1.0.0}):
+\begin{enumerate}
+\item \textbf{Standalone Zero-Mathlib Lean~4.36.0 Formalization:} Five modular libraries plus \leanid{lean/AuditAxioms.lean}, compiled with \leanid{-DwarningAsError=true}, zero \texttt{sorry}, zero \texttt{admit}, zero \leanid{native_decide}, and zero custom axioms. Every audited theorem depends strictly on subsets of the standard Lean axioms \leanid{[propext, Classical.choice, Quot.sound]} (with \leanid{bd_plus_so_generates_od} using zero axioms and \leanid{finite_volume_discrete_translation_order} using only \leanid{propext}).
+\item \textbf{AST-Audited Zero-Float Exact SymPy/Pytest Suite:} \leanid{src/verify_zero_float.py} and \leanid{tests/test_hypercubic_symanzik.py} run under \leanid{pytest -v -W error} (7/7 passing) after a Python AST audit confirming zero floating-point literals, zero \texttt{float}/\texttt{evalf}/\texttt{N}/\texttt{nsimplify} calls, and zero floating-point library imports. Highlights include explicit full-group Reynolds averaging over $B_2$ (order~8), $B_3$ (order~48), and $B_4$ (order~384), exact SymPy trigonometric Taylor series of all three neighbor shells in $d=2,3,4,5$, brute-force enumeration of $O(2,\Z)$ and $O(3,\Z)$, and bit-exact rational matching of the 3-4-5 Gaussian Ward witness $-\frac{345600}{3597691537}$.
+\end{enumerate}
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\renewcommand{\arraystretch}{1.05}
+\setlength{\tabcolsep}{4pt}
+\caption{Complete 1:1 Cross-Reference Ledger mapping every manuscript theorem in Sections~\ref{sec:bd_invariants}--\ref{sec:obstructions} to its exact Lean~4.36.0 module (66 audited declarations in \leanid{AuditAxioms.lean}) and orthogonal zero-float SymPy/pytest suite.}
+\label{tab:crossref}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{1.35cm} >{\raggedright\arraybackslash}p{3.0cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{2.2cm}}
+\toprule
+\textbf{Thms} & \textbf{Lean Module (Count)} & \textbf{Audited Lean~4.36.0 Declarations (\leanid{HypercubicSymanzik.*})} & \textbf{SymPy / Pytest} \\
+\midrule
+\ref{thm:lagrange}--\ref{thm:harm_h4} & \leanid{HypercubicInvariantTheory} (17) & {\tiny\nolinkurl{lagrange_identity_fin}, \nolinkurl{cauchy_schwarz_fin}, \nolinkurl{norm2Sq_bd_invariant}, \nolinkurl{invI4_bd_invariant}, \nolinkurl{harmH4_bd_invariant}, \nolinkurl{quadratic_bd_invariant_is_isotropic}, \nolinkurl{quartic_bd_invariant_two_dimensional_span}, \nolinkurl{quartic_bd_basis_linearly_independent}, \nolinkurl{invI4_sharp_lower_bound}, \nolinkurl{invI4_lower_bound_attained_diagonal}, \nolinkurl{invI4_sharp_upper_bound}, \nolinkurl{invI4_upper_bound_attained_axis}, \nolinkurl{invI4_directional_ratio_spread}, \nolinkurl{invI4_4d_sharp_bounds}, \nolinkurl{invI6_sharp_bounds}, \nolinkurl{harmH4_harmonic_and_extremals}, \nolinkurl{so_rotation_annihilates_iso_not_H4}} & Suite~1 / {\tiny\nolinkurl{test_pillar1_bd_invariant_theory}} \\
+\addlinespace[2pt]
+\ref{thm:lapl_pw}--\ref{thm:symdiff} & \leanid{LatticeDispersionAnisotropy} (13) & {\tiny\nolinkurl{discrete_laplacian_plane_wave_eigenvalue}, \nolinkurl{lattice_laplacian_nonneg_and_ceiling}, \nolinkurl{lattice_laplacian_bd_invariant}, \nolinkurl{lattice_laplacian_taylor_bracket}, \nolinkurl{disp4_sharp_directional_envelope}, \nolinkurl{disp4_exact_anisotropy_spread}, \nolinkurl{disp4_anisotropy_dimensions_2_3_4}, \nolinkurl{nonlinear_dispersion_strict_anisotropy_4d}, \nolinkurl{symmetric_difference_plane_wave_and_a2_over_6}, \nolinkurl{discrete_rotational_generator_antisymmetry}, \nolinkurl{disp4_rotational_variation_exact}, \nolinkurl{disp4_rotational_variation_sharp_bound}, \nolinkurl{taylor_alternating_unconditional_brackets}} & Suite~2 / {\tiny\nolinkurl{test_pillar2_lattice_dispersion_anisotropy}} \\
+\addlinespace[2pt]
+\ref{thm:shelldiag}--\ref{thm:oneparam} & \leanid{SymanzikIsotropicStencil} (14) & {\tiny\nolinkurl{shell2_plane_wave_eigenvalue}, \nolinkurl{shellDiag_plane_wave_eigenvalue}, \nolinkurl{shellDiag_degree2_degree4_degree6_identities}, \nolinkurl{d4_face_diagonal_pure_isotropy}, \nolinkurl{mehrstellen_isotropic_stencil_cancellation}, \nolinkurl{mehrstellen_explicit_d2_d3_d4_weights}, \nolinkurl{mehrstellen_d5_positivity_obstruction}, \nolinkurl{mehrstellen_4d_o4_axis_diagonal_coincidence_and_face_splitting}, \nolinkurl{symanzik_axial_stencil_full_o2_cancellation}, \nolinkurl{symanzik_axial_momentum_positivity}, \nolinkurl{symanzik_axial_o4_directional_spread}, \nolinkurl{one_parameter_isotropic_family_classification}, \nolinkurl{isotropic_family_nonneg_weights_characterization}, \nolinkurl{symanzik_axial_non_truncated_o4_bracket}} & Suite~3 / {\tiny\nolinkurl{test_pillar3_symanzik_isotropic_stencils}} \\
+\addlinespace[2pt]
+\ref{thm:gauss_ward}--\ref{thm:rat_witness} & \leanid{FiniteLatticeGaussianWard} (11) & {\tiny\nolinkurl{gaussian_propagator_ward_identity}, \nolinkurl{disp4_nonneg_on_brillouin_zone}, \nolinkurl{gaussian_propagator_o_a2_ward_bound}, \nolinkurl{symanzik_gaussian_propagator_o2_ward_vanishes}, \nolinkurl{cayley_rational_so2_orthogonal_and_det}, \nolinkurl{cayley_so2_group_law}, \nolinkurl{cayley_so2_invI4_exact_defect}, \nolinkurl{lie_algebra_iff_cayley_so2_invariance_quartic}, \nolinkurl{bd_plus_so_generates_od}, \nolinkurl{gaussian_ward_exact_3_4_5_finite_rotation_breaking}, \nolinkurl{rat_nonvacuity_instantiation_witness}} & Suite~5 / {\tiny\nolinkurl{test_pillar5_gaussian_ward_and_cayley_so2}} \\
+\addlinespace[2pt]
+\ref{thm:quartic_persist}--\ref{thm:wightman_obstructions} & \leanid{RotationalWardAndSymmetryObstructions} (11) & {\tiny\nolinkurl{anisotropic_quartic_coupling_persistence}, \nolinkurl{anisotropic_quartic_4d_and_scale_invariance}, \nolinkurl{anisotropic_quadratic_stiffness_persistence}, \nolinkurl{integer_orthogonal_matrix_is_signed_permutation}, \nolinkurl{pythagorean_rotation_breaks_integer_lattice}, \nolinkurl{brillouin_zone_periodicity_obstruction}, \nolinkurl{lorentz_boost_exceeds_lattice_spectral_ceiling}, \nolinkurl{finite_volume_discrete_translation_order}, \nolinkurl{finite_dimensional_diagonal_operator_bounded}, \nolinkurl{dyadic_eta2_log_vanishing_certificate}, \nolinkurl{wightman_os_finite_lattice_vs_continuum_separation}} & Suite~4 / {\tiny\nolinkurl{test_pillar4_obstructions_and_rigidity}} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\bibliographystyle{plain}
+\bibliography{references}
+
+\end{document}

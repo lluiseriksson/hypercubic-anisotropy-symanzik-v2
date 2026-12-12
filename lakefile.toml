@@ -1,0 +1,40 @@
+name = "hypercubic-anisotropy-symanzik"
+version = "2.0.0"
+defaultTargets = [
+  "HypercubicInvariantTheory",
+  "LatticeDispersionAnisotropy",
+  "SymanzikIsotropicStencil",
+  "RotationalWardAndSymmetryObstructions",
+  "FiniteLatticeGaussianWard",
+  "AuditAxioms"
+]
+
+[[lean_lib]]
+name = "HypercubicInvariantTheory"
+srcDir = "lean"
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "LatticeDispersionAnisotropy"
+srcDir = "lean"
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "SymanzikIsotropicStencil"
+srcDir = "lean"
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "RotationalWardAndSymmetryObstructions"
+srcDir = "lean"
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "FiniteLatticeGaussianWard"
+srcDir = "lean"
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "AuditAxioms"
+srcDir = "lean"
+moreLeanArgs = ["-DwarningAsError=true"]
